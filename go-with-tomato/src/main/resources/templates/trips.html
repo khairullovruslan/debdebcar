@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" th:href="@{/trips.css}">
+    <link rel="icon" th:href="@{/img/favicon.png}" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <title>Найдите свою поездку</title>
+</head>
+<body>
+
+<!-- Включение навигационной панели -->
+<div th:replace="~{base/navbar :: navbar}"></div>
+
+<header>
+    <div class="container">
+        <div id="filter" class="filter-container">
+            <input th:value="${param.from != null ? param.from : ''}" id="from" type="text" placeholder="Откуда"/>
+            <input th:value="${param.to != null ? param.to : ''}" id="to" type="text" placeholder="Куда"/>
+            <input th:value="${param.date != null ? param.date : ''}" id="date" type="date" placeholder="Дата поездки"/>
+            <input th:value="${param.count != null ? param.count : ''}" id="count" type="number" placeholder="Количество пассажиров" min="1" max="30"/>
+            <input hidden="hidden" th:value="${param.organizer != null ? param.organizer : ''}" id="organizer" type="text"/>
+            <input hidden="hidden" th:value="${param.status != null ? param.status : ''}" id="status" type="text"/>
+            <input hidden="hidden" th:value="${param.owner_tickets != null ? param.owner_tickets : ''}" id="owner_tickets" type="text"/>
+            <button id="search-btn" onclick="filterSend()">Поиск</button>
+        </div>
+        <div id="filter-status" class="filter-container">
+            <button class="status-btn" onclick="filterStatusSend('available')">Активные</button>
+            <button class="status-btn" onclick="filterStatusSend('cancelled')">Отмененные</button>
+            <button class="status-btn" onclick="filterStatusSend('completed')">Завершенные</button>
+            <button class="status-btn" onclick="clearFilter()">Очистить фильтр</button>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="trip-list">
+        <!-- Проверка на наличие списка поездок -->
+        <div th:if="${not #lists.isEmpty(tripList)}">
+            <div th:each="trip : ${tripList}" class="trip-card"
+                 th:style="${trip.status == 'cancelled'} ? 'background-color: red;' : ''"
+                 th:onclick="|openTrip(${trip.id})|">
+                <div class="details">
+                    <h2>From: <span th:text="${trip.route.start.name}"></span> To: <span th:text="${trip.route.finish.name}"></span></h2>
+                    <div class="description">
+                        <p th:text="${trip.tripDateTimeFormatted}"></p>
+                        <p>Свободных мест: <span th:text="${trip.availableSeats}"></span></p>
+                    </div>
+                    <div class="route">
+                        <p>Маршрут: Старт: <span th:text="${trip.route.start.name}"></span>, Финиш: <span th:text="${trip.route.finish.name}"></span></p>
+                    </div>
+                </div>
+                <div class="price" th:text="${trip.price + ' ₽'}"></div>
+                <input id="id" th:value="${trip.id}" hidden="hidden">
+            </div>
+        </div>
+
+        <!-- Если список поездок пуст -->
+        <div th:if="${#lists.isEmpty(tripList)}">
+            <p class="no-trips">No trips found.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Пагинация -->
+<div class="pagination">
+    <a th:if="${page > 1}"
+       th:href="@{/trips(page=${page - 1}, from=${param.from}, to=${param.to}, date=${param.date}, count=${param.count}, organize=${param.organizer})}"
+       class="pagination-link">« Предыдущая</a>
+
+    <a th:each="i : ${#numbers.sequence(1, totalPages)}"
+       th:href="@{/trips(page=${i}, from=${param.from}, to=${param.to}, date=${param.date}, count=${param.count}, organize=${param.organizer})}"
+       class="pagination-link"
+       th:classappend="${i == page} ? 'active' : ''"
+       th:text="${i}"></a>
+
+    <a th:if="${page < totalPages}"
+       th:href="@{/trips(page=${page + 1}, from=${param.from}, to=${param.to}, date=${param.date}, count=${param.count}, organize=${param.organizer})}"
+       class="pagination-link">Следующая »</a>
+</div>
+
+<input id="contextId" th:value="${#request.contextPath}" hidden="hidden">
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script th:src="@{/js/trips.js}"></script>
+
+<!-- Включение футера -->
+<div th:replace="~{base/footer :: footer}"></div>
+
+</body>
+</html>
