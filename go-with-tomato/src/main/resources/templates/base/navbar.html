@@ -1,0 +1,27 @@
+<nav th:fragment="navbar">
+    <link rel="stylesheet" type="text/css" th:href="@{/base/navbar.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <a th:href="@{/}">
+        <img th:src="@{/img/logo.png}" alt="Logo">
+    </a>    <div class="search">
+        <a th:href="@{/trips}">
+            <i class="fas fa-search"></i> Поиск
+        </a>
+        <a th:href="@{/profile/routes}">
+            <i class="fas fa-plus"></i> Опубликовать поездку
+        </a>
+
+        <!-- Условный рендеринг -->
+        <div th:if="${userIsAuthorized}">
+            <a th:href="@{/profile}">
+                <i class="fas fa-user"></i> Профиль
+            </a>
+        </div>
+        <div th:unless="${userIsAuthorized}">
+            <a th:href="@{/auth/login}">
+                <i class="fas fa-user"></i> Войти
+            </a>
+        </div>
+    </div>
+</nav>
