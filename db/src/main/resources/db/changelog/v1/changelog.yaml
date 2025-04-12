@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - include:
+      file: DDL/20250405-create-user.sql
+      relativeToChangelogFile: true
+  - include:
+      file: DDL/20250405-create-point.sql
+      relativeToChangelogFile: true
+  - include:
+      file: DDL/20250405-create-trip-status.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: DDL/20250405-create-route.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: DDL/20250405-create-trip.sql
+      relativeToChangelogFile: true
+  - include:
+      file: DDL/20250405-create-review.sql
+      relativeToChangelogFile: true
+  - include:
+      file: DDL/20250405-create-trip_participants.sql
+      relativeToChangelogFile: true
+  - include:
+      file: DDL/20250405-create-route_intermediate_points.sql
+      relativeToChangelogFile: true
+  - include:
+      file: DML/20250405-insert-admin.sql
+      relativeToChangelogFile: true
+
+
+
+

@@ -1,0 +1,6 @@
+rootProject.name = 'DebDebCar'
+include 'api'
+include 'db'
+include 'go-with-tomato'
+include 'config-server'
+
