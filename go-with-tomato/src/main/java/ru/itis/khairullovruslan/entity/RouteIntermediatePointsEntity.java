@@ -20,8 +20,7 @@ public class RouteIntermediatePointsEntity {
     @JoinColumn(name = "point_id", nullable = false)
     private PointEntity point;
 
-    @Column(name = "sequence", nullable = false)
-    private Integer sequence;
+
 
 
     @Embeddable

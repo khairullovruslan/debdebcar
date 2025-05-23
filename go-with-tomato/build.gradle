@@ -1,6 +1,7 @@
 plugins {
     id 'java'
 }
+apply plugin: 'jacoco'
 
 group = 'ru.itis.khairullovruslan'
 version = '0.0.1-SNAPSHOT'
@@ -18,6 +19,11 @@ dependencies {
     implementation 'org.liquibase:liquibase-core:4.20.0'
     implementation project(':db')
     implementation 'org.postgresql:postgresql'
+    implementation "org.mapstruct:mapstruct:1.5.5.Final"
+    annotationProcessor "org.mapstruct:mapstruct-processor:1.5.5.Final"
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.testcontainers:postgresql'
+    testImplementation 'org.testcontainers:junit-jupiter'
 
 }
 
@@ -34,4 +40,26 @@ dependencyManagement {
 
 test {
     useJUnitPlatform()
+}
+
+jacoco {
+    toolVersion = "0.8.13" // можно указать версию явно
+    reportsDirectory = layout.buildDirectory.dir('customJacocoReportDir') // можно изменить путь
+}
+
+tasks.jacocoTestReport {
+    reports {
+        xml.required.set(true)
+        csv.required.set(false)
+        html.required.set(true)
+    }
+
+    classDirectories.setFrom(
+            files(classDirectories.files.collect {
+                fileTree(dir: it, exclude: [
+                        'ru/itis/khairullovruslan/dto/**/*',
+                        'ru/itis/khairullovruslan/entity/**/*'
+                ])
+            })
+    )
 }

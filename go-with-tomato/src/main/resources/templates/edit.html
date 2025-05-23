@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" th:href="@{/img/favicon.png}" type="image/png">
+    <title>Редактирование профиля</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/edit.css}" type="text/css"/>
+<!--    <link rel="stylesheet" type="text/css" th:href="@{/trips.css}">-->
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js "></script>
+</head>
+<body>
+
+<!-- Включение навигационной панели -->
+<div th:replace="~{base/navbar :: navbar}"></div>
+
+<div class="form-container">
+    <div>
+<!--        <h4>Загрузить новую фотографию профиля</h4>-->
+<!--        <form id="uploadForm" enctype="multipart/form-data">-->
+<!--            <input type="file" name="image" accept="image/*" required/>-->
+<!--            <button type="button" id="uploadButton" onclick="uploadNewPhoto()">Загрузить</button>-->
+<!--        </form>-->
+
+        <div id="successMessageUserPhoto" class="success-message" style="display:none; color: green; margin-top: 10px;">
+        </div>
+        <div id="image-error-container" class="error-container" style="display:none;">
+            <ul class="error-list"></ul>
+        </div>
+        <br/>
+
+        <div class="form-group">
+            <label for="login">Логин:</label>
+            <input th:value="${user.login}" type="text" id="login" name="login" required/>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input th:value="${user.email}" type="email" id="email" name="email" required/>
+        </div>
+
+        <div class="form-group">
+            <label for="phone_number">Телефон:</label>
+            <input th:value="${user.phoneNumber}" type="text" id="phone_number" name="phone_number" required/>
+        </div>
+
+        <div class="button-container">
+            <button onclick="sendNewUserData()">Сменить данные</button>
+        </div>
+
+        <div id="successMessageUserData" class="success-message" style="display:none; color: green; margin-top: 10px;">
+        </div>
+        <div id="edit-error-container" class="error-container" style="display:none;">
+            <ul class="error-list"></ul>
+        </div>
+        <br/>
+
+<!--        <div class="form-group">-->
+<!--            <label for="old_pwd">Старый пароль:</label>-->
+<!--            <input type="password" id="old_pwd" name="old_pwd" required/>-->
+<!--        </div>-->
+
+<!--        <div class="form-group">-->
+<!--            <label for="new_pwd">Новый пароль:</label>-->
+<!--            <input type="password" id="new_pwd" name="new_pwd" required/>-->
+<!--        </div>-->
+
+<!--        <div class="form-group">-->
+<!--            <label for="new_pwd_rep">Повторите новый пароль:</label>-->
+<!--            <input type="password" id="new_pwd_rep" name="new_pwd_rep" required/>-->
+<!--        </div>-->
+
+<!--        <div class="button-container">-->
+<!--            <button onclick="sendNewPasswordData()" style="background-color: #6c757d">Сменить пароль</button>-->
+<!--        </div>-->
+
+        <div id="password-error-container" class="error-container" style="display:none;">
+            <ul class="error-list"></ul>
+        </div>
+
+        <div id="successMessageUserPasswordData" class="success-message"
+             style="display:none; color: green; margin-top: 10px;">
+        </div>
+
+        <br/><br/>
+
+<!--        <form th:action="@{/profile/edit/delete}" method="post">-->
+<!--            <div class="button-container">-->
+<!--                <button type="submit" style="background-color: #e70e0e">Удалить аккаунт</button>-->
+<!--            </div>-->
+<!--        </form>-->
+    </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<input id="contextId" value="${contextPath}" hidden="hidden">
+
+<script th:src="@{/js/edit.js}"></script>
+<!-- Включение футера -->
+<div th:replace="~{base/footer :: footer}"></div>
+
+</body>
+</html>

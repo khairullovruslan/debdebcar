@@ -2,6 +2,8 @@ package ru.itis.khairullovruslan.entity;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "route")
 public class RouteEntity {
@@ -23,6 +25,6 @@ public class RouteEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "finish_point_id", nullable = false)
     private PointEntity finishPoint;
-    @Column(name = "distance", precision = 10, scale = 2)
-    private Double distance;
+    @Column(name = "distance",  precision = 10, scale = 2)
+    private BigDecimal distance;
 }

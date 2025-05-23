@@ -15,5 +15,5 @@ public class UserDTO {
     private String email;
     private String phoneNumber;
 
-    private String avatarUrl;
+    private String photoUrl;
 }

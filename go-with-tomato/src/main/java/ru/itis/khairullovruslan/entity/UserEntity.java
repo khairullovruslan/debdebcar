@@ -1,8 +1,10 @@
 package ru.itis.khairullovruslan.entity;
 
 import jakarta.persistence.*;
+import lombok.Data;
 
 @Entity
+@Data
 @Table(name = "users")
 public class UserEntity {
 

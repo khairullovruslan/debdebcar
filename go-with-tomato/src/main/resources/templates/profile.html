@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" th:href="@{/trips.css}">
+    <link rel="icon" th:href="@{/img/favicon.png}" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <title>Профиль</title>
+</head>
+<body>
+
+<!-- Включение навигационной панели -->
+<div th:replace="~{base/navbar :: navbar}"></div>
+
+<div class="container">
+    <h1>Мой профиль</h1>
+
+    <header class="profile-header">
+<!--        <img th:src="${photo}" alt="" width="200" height="200"/>-->
+
+<!--        <div th:if="${isOwner}">-->
+<!--            <a th:href="@{/profile/edit}" class="edit-button">-->
+<!--                <i class="fas fa-edit"></i> Редактировать-->
+<!--            </a>-->
+<!--        </div>-->
+
+<!--        <a th:href="${isOwner} ? @{/trips(organizer=${user.login})} : @{/trips(organizer=${user.login})}"-->
+<!--           class="edit-button">-->
+<!--            <span th:text="${isOwner} ? 'Посмотреть созданные вами поездки' : 'Посмотреть поездки пользователя'"></span>-->
+<!--        </a>-->
+
+<!--        <div th:if="${isOwner}">-->
+<!--            <a th:href="@{/trips(owner_tickets=true)}" class="edit-button">Посмотреть ваши поездки</a>-->
+<!--            <a th:href="@{/logout}" class="edit-button" style="background-color: red">Выйти</a>-->
+<!--        </div>-->
+    </header>
+
+    <section class="user-info">
+        <div class="info-item">
+            <i class="fas fa-user"></i>
+            <span>Логин:</span>
+            <span th:text="${user.login}"></span>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <span>Email:</span>
+            <span th:text="${user.email}"></span>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <span>Телефон:</span>
+            <span th:text="${user.phoneNumber}"></span>
+        </div>
+    </section>
+
+<!--    <section class="statistics">-->
+<!--        <div class="stat-card">-->
+<!--            <i class="fas fa-route icon"></i>-->
+<!--            <h3>Количество поездок</h3>-->
+<!--            <span th:text="${tripCount}"></span>-->
+<!--        </div>-->
+<!--        <div class="stat-card">-->
+<!--            <i class="fas fa-comments icon"></i>-->
+<!--            <h3>Количество отзывов</h3>-->
+<!--            <span th:text="${reviewCount}"></span>-->
+<!--        </div>-->
+<!--        <div class="stat-card">-->
+<!--            <i class="fas fa-star icon"></i>-->
+<!--            <h3>Рейтинг</h3>-->
+<!--            <span th:text="${rating}"></span>-->
+<!--        </div>-->
+<!--    </section>-->
+
+<!--    <h2>Отзывы:</h2>-->
+
+<!--    <div class="review-list">-->
+<!--        <div th:if="${#lists.isEmpty(reviewList)}">-->
+<!--            <p class="no-review">Нет отзывов.</p>-->
+<!--        </div>-->
+
+<!--        <div th:each="review, iterStat : ${reviewList}" class="review-card">-->
+<!--            <div class="review-body">-->
+<!--                <div class="review-author">-->
+<!--                    <p><strong style="color: black">Автор: </strong><span th:text="${review.owner.login}"></span></p>-->
+<!--                </div>-->
+<!--                <div class="review-details">-->
+<!--                    <p><strong style="color: black">Описание:</strong></p>-->
+<!--                    <p style="color: black" th:text="${review.description}"></p>-->
+<!--                    <p><strong style="color: black">Рейтинг: </strong><span th:text="${review.rating}"></span></p>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+</div>
+
+<!--<div class="pagination">-->
+<!--    <div th:if="${isOwner}">-->
+<!--        <div th:if="${page > 1}">-->
+<!--            <a th:href="@{/profile?page=${page - 1}}" class="pagination-link">« Предыдущая</a>-->
+<!--        </div>-->
+
+<!--        <div th:each="i : ${#numbers.sequence(1, totalPages)}">-->
+<!--            <a th:href="@{/profile?page=${i}}"-->
+<!--               th:text="${i}"-->
+<!--               class="pagination-link"-->
+<!--               th:classappend="${i == page} ? active : ''"></a>-->
+<!--        </div>-->
+
+<!--        <div th:if="${page < totalPages}">-->
+<!--            <a th:href="@{/profile?page=${page + 1}}" class="pagination-link">Следующая »</a>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    <div th:unless="${isOwner}">-->
+<!--        <div th:if="${page > 1}">-->
+<!--            <a th:href="@{/profile?page=${page - 1}&u=${user.login}}" class="pagination-link">« Предыдущая</a>-->
+<!--        </div>-->
+
+<!--        <div th:each="i : ${#numbers.sequence(1, totalPages)}">-->
+<!--            <a th:href="@{/profile?page=${i}&u=${user.login}}"-->
+<!--               th:text="${i}"-->
+<!--               class="pagination-link"-->
+<!--               th:classappend="${i == page} ? active : ''"></a>-->
+<!--        </div>-->
+
+<!--        <div th:if="${page < totalPages}">-->
+<!--            <a th:href="@{/profile?page=${page + 1}&u=${user.login}}" class="pagination-link">Следующая »</a>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Включение футера -->
+<div th:replace="~{base/footer :: footer}"></div>
+
+</body>
+</html>

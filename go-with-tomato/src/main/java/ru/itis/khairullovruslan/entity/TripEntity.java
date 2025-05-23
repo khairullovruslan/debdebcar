@@ -3,6 +3,7 @@ package ru.itis.khairullovruslan.entity;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -29,8 +30,8 @@ public class TripEntity {
     @Column(name = "available_seats", nullable = false)
     private Integer availableSeats;
 
-    @Column(name = "price", precision = 10, scale = 2, nullable = false)
-    private Double price;
+    @Column(name = "price",  precision = 10, scale = 2, nullable = false)
+    private BigDecimal price;
 
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
