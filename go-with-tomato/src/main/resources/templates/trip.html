@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поездка</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" type="text/css" th:href="@{/trip.css}">
+</head>
+<body>
+
+<!-- Вставка навигационной панели -->
+<div th:replace="~{base/navbar :: navbar}"></div>
+
+<!-- Основной контент -->
+<div class="container">
+    <div class="header">
+<!--        <h1 th:text="${trip.tripDateTimeFormatted}">Дата и время поездки</h1>-->
+        <span class="date" th:text="${tripInfo}">Дополнительная информация</span><br>
+        <span class="date" th:text="'Свободных мест - ' + ${trip.availableSeats}">Свободных мест</span>
+    </div>
+
+    <div th:if="${trip.status == 'cancelled'}">
+        <h1 style="color: red">Поездка отменена</h1>
+    </div>
+
+    <div class="trip-info">
+        <h2 th:text="'Поездка из ' + ${trip.route.start.name} + ' в ' + ${trip.route.finish.name}">Маршрут</h2>
+        <div class="timeline">
+            <ul>
+                <li><span th:text="${trip.route.start.name}">Старт</span></li>
+                <li th:each="waypoint : ${trip.route.others}" class="event">
+                    <span th:text="${waypoint.name}">Промежуточная точка</span>
+                </li>
+                <li><span th:text="${trip.route.finish.name}">Финиш</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="creator-info">
+        <h2>Организатор:</h2>
+        <div class="creator-details" th:if="${trip.owner != null}">
+            <span th:text="'Никнейм: ' + ${trip.owner.login}">Логин</span><br>
+            <span th:text="'Почта: ' + ${trip.owner.email}">Email</span><br>
+            <span th:text="'Телефон: ' + ${trip.owner.phoneNumber}">Номер телефона</span>
+        </div>
+        <div class="creator-details" th:unless="${trip.owner != null}">
+            <span>Видимо, организатор решил удалить свой аккаунт. Пу-пу-пу</span>
+        </div>
+    </div>
+
+    <div class="passenger-info">
+        <h2>Пассажиры</h2>
+        <div class="trip-details" th:if="${not #lists.isEmpty(members)}">
+            <span th:each="member : ${members}" th:text="${member.login + ' (' + member.email + ')'}"></span><br>
+        </div>
+        <div class="trip-details" th:unless="${not #lists.isEmpty(members)}">
+            <span>Видимо, еще никого нет. Будьте первыми!</span>
+        </div>
+    </div>
+
+    <!-- Кнопки управления -->
+    <div th:switch="${trip.status}">
+        <div th:case="'cancelled'">
+            <!-- Ничего не выводим -->
+        </div>
+        <div th:if="${owner}">
+            <input id="tripId" th:value="${trip.id}" type="hidden">
+            <button class="button cancellation" style="color: white" onclick="sendPutMethod()">Отменить поездку</button>
+        </div>
+
+        <div th:if="${chosen}">
+
+            <div th:if="${trip.status == 'completed'}">
+                <button class="button" style="color: white" type="submit"
+                        th:onclick="'window.location.href=\'' + @{/review(trip=${trip.id})} + '\''">
+                    Братанчик, оставь отзыв!
+                </button>
+            </div>
+            <div th:if="${trip.status == 'available' and leaveFeedback}">
+                <button class="button" style="color: white" type="submit" disabled>Вы уже забронировали</button>
+            </div>
+        </div>
+
+        <div th:if="${trip.availableSeats > 0 and not chosen and trip.status == 'available'}">
+            <form th:action="@{/trip/{id}(id=${trip.id})}" method="post" class="price-section">
+                <span class="price" th:text="${trip.price + ' ₽'}">Цена</span>
+                <button class="button" type="submit">Забронировать</button>
+            </form>
+        </div>
+
+        <div th:default>
+            <span>Мест не осталось. Попробуйте позже</span>
+        </div>
+    </div>
+</div>
+
+
+<!-- jQuery и JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script th:src="@{/js/trip.js}"></script>
+
+<!-- Футер -->
+<div th:replace="~{base/footer :: footer}"></div>
+
+</body>
+</html>

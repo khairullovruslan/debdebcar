@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список маршрутов</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css "
+          integrity="sha512-iecdLmaskl7CVkqk1w27AHzTy9FJWbW+r/l51NXP+NfJ2o+hW7u3I5pHU5Kz+0lEkmzupR+s/gTDVEuU99l/oQ=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer"/>
+
+    <!-- Стили -->
+    <link rel="stylesheet" type="text/css" th:href="@{/routes.css}">
+    <link rel="icon" th:href="@{/img/favicon.png}" type="image/png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto :wght@400;700&display=swap">
+</head>
+<body>
+
+<!-- Вставка навигационной панели -->
+<div th:replace="~{base/navbar :: navbar}"></div>
+
+<!-- Заголовок -->
+<header th:style="'background-image: url(' + @{/img/route-header.png} + ');'">
+</header>
+
+
+<div class="container">
+    <div class="create-route-button">
+<!--        todo убрать хардкод-->
+        <a th:href="@{/routes/100000/create}" class="btn">Создать маршрут</a>
+    </div>
+
+    <div class="routes-list">
+        <!-- Если routeList не пустой -->
+        <div th:each="route : ${routeList}" class="route-card">
+            <div class="route-body">
+                <div class="route-locations">
+                    <p>
+                        <i class="fas fa-map-marker-alt start-icon"></i>
+                        <span th:text="${route.start.name}"></span>,
+                        <span th:text="${route.start.country}"></span>
+                        <i class="fas fa-arrow-right"></i>
+                        <i class="fas fa-map-marker-alt end-icon"></i>
+                        <span th:text="${route.finish.name}"></span>,
+                        <span th:text="${route.finish.country}"></span>
+                    </p>
+                </div>
+
+                <div class="route-details">
+                    <p><strong>Полный маршрут:</strong></p>
+                    <p class="full-route">
+                        <span th:text="${route.start.name}"></span>
+                        <span th:each="point : ${route.others}">
+                                - <span th:text="${point.name}"></span>
+                            </span>
+                        - <span th:text="${route.finish.name}"></span>
+                    </p>
+                    <p th:text="${route.distance + ' км'}"></p>
+                </div>
+
+                <!--                <input id="id" th:value="${route.id}" hidden="hidden">-->
+                <!--            </div>-->
+            </div>
+
+            <!-- Если routeList пустой -->
+            <div th:if="${#lists.isEmpty(routeList)}">
+                <p class="no-trips">Нет доступных маршрутов.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Пагинация -->
+<div class="pagination">
+    <a th:if="${page > 1}"
+       th:href="@{/routes(page=${page - 1})}"
+       class="pagination-link">« Предыдущая</a>
+
+    <a th:each="i : ${#numbers.sequence(1, totalPages)}"
+       th:href="@{/routes(page=${i})}"
+       class="pagination-link"
+       th:classappend="${i == page} ? active : ''"
+       th:text="${i}"></a>
+
+    <a th:if="${page < totalPages}"
+       th:href="@{/routes(page=${page + 1})}"
+       class="pagination-link">Следующая »</a>
+</div>
+
+
+<!-- Подключение скриптов -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js "></script>
+<script th:src="@{/js/routes.js}"></script>
+
+<!-- Футер -->
+<div th:replace="~{base/footer :: footer}"></div>
+
+</body>
+</html>

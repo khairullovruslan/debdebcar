@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание поездки</title>
+
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto :wght@400;700&display=swap">
+
+    <!-- Стили -->
+    <link rel="stylesheet" type="text/css" th:href="@{/create-trip.css}">
+</head>
+<body>
+
+<!-- Вставка навигационной панели -->
+<div th:replace="~{base/navbar :: navbar}"></div>
+
+<!-- Основной контент -->
+<div class="container">
+    <h1 class="text-center">Создание поездки</h1>
+
+    <div id="trip-form">
+        <div class="form-group">
+            <label for="tripDateTime">Дата и время поездки:</label>
+            <input type="datetime-local" class="form-control" id="tripDateTime" name="tripDateTime" required>
+        </div>
+
+        <div class="form-group">
+            <label for="availableSeats">Доступные места:</label>
+            <input type="number" class="form-control" id="availableSeats" name="availableSeats" min="1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Цена:</label>
+            <input type="number" class="form-control" id="price" name="price" step="0.01" required>
+        </div>
+
+        <div id="error-container" class="error-container" style="display:none;">
+            <ul class="error-list"></ul>
+        </div>
+
+        <button onclick="createTrip()" type="submit" class="btn btn-success">Создать поездку</button>
+        <input id="routeId" th:value="${routeId}" type="hidden">
+    </div>
+</div>
+
+<!-- jQuery и JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js "></script>
+<script th:src="@{/js/create-trip.js}"></script>
+
+<!-- Вставка футера -->
+<div th:replace="~{base/footer :: footer}"></div>
+
+</body>
+</html>
