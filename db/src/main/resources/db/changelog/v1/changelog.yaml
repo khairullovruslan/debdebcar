@@ -28,6 +28,20 @@ databaseChangeLog:
   - include:
       file: DML/20250405-insert-admin.sql
       relativeToChangelogFile: true
+  - include:
+      file: DDL/20252605-add-default-photo.sql
+      relativeToChangelogFile: true
+  - include:
+      file: DDL/20252605-add-deleted-at-column.sql
+      relativeToChangelogFile: true
+  - include:
+      file: DDL/20252905-change-trip-status.sql
+      relativeToChangelogFile: true
+  - include:
+      file: DDL/20252905-change-trip-status-v2.sql
+      relativeToChangelogFile: true
+
+
 
 
 
