@@ -2,11 +2,18 @@ package ru.itis.khairullovruslan.entity;
 
 
 import jakarta.persistence.*;
+import lombok.Data;
+import lombok.Getter;
+import lombok.ToString;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
+@Data
+@ToString(exclude = {"route", "user", "participants", "reviews"})
 @Table(name = "trip")
 public class TripEntity {
 
@@ -34,8 +41,18 @@ public class TripEntity {
     private BigDecimal price;
 
     @Column(name = "status", nullable = false)
-    @Enumerated(EnumType.STRING)
-    private TripStatus status;
+    private String status;
+
+    @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinTable(
+            name = "trip_participants",
+            joinColumns = @JoinColumn(name = "trip_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id")
+    )
+    private Set<UserEntity> participants = new HashSet<>();
+
+    @OneToMany(mappedBy = "trip", fetch = FetchType.LAZY)
+    private Set<ReviewEntity> reviews = new HashSet<>();
 
 }
 

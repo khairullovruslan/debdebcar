@@ -7,9 +7,13 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import ru.itis.khairullovruslan.dto.route.RouteDTO;
+import ru.itis.khairullovruslan.dto.user.UserDTO;
+import ru.itis.khairullovruslan.entity.UserEntity;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Data
 @Builder
@@ -27,7 +31,7 @@ public class TripDTO {
 
     @JsonProperty("availableSeats")
 //    @ValidTripAvailableSeats
-    private int availableSeats;
+    private Integer availableSeats;
 
     @JsonProperty("price")
 //    @ValidTripPrice
@@ -36,4 +40,9 @@ public class TripDTO {
     private TripStatus status;
 
     private String tripDateTimeFormatted;
+
+    private UserDTO owner;
+    private Set<UserDTO> participants = new HashSet<>();
+
+
 }
