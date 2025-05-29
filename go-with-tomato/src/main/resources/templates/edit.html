@@ -20,11 +20,11 @@
 
 <div class="form-container">
     <div>
-<!--        <h4>Загрузить новую фотографию профиля</h4>-->
-<!--        <form id="uploadForm" enctype="multipart/form-data">-->
-<!--            <input type="file" name="image" accept="image/*" required/>-->
-<!--            <button type="button" id="uploadButton" onclick="uploadNewPhoto()">Загрузить</button>-->
-<!--        </form>-->
+        <h4>Загрузить новую фотографию профиля</h4>
+        <form id="uploadForm" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required/>
+            <button type="button" id="uploadButton" onclick="uploadNewPhoto()">Загрузить</button>
+        </form>
 
         <div id="successMessageUserPhoto" class="success-message" style="display:none; color: green; margin-top: 10px;">
         </div>
@@ -88,11 +88,11 @@
 
         <br/><br/>
 
-<!--        <form th:action="@{/profile/edit/delete}" method="post">-->
-<!--            <div class="button-container">-->
-<!--                <button type="submit" style="background-color: #e70e0e">Удалить аккаунт</button>-->
-<!--            </div>-->
-<!--        </form>-->
+        <form th:action="@{/api/users/delete/100000}" method="post">
+            <div class="button-container">
+                <button type="submit" style="background-color: #e70e0e">Удалить аккаунт</button>
+            </div>
+        </form>
     </div>
 </div>
 

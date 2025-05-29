@@ -73,7 +73,7 @@ function sendNewUserData() {
 
 function uploadNewPhoto() {
     const formData = new FormData(document.getElementById('uploadForm'));
-    const path = contextPath + '/profile/upload';
+    const path = '/api/users/edit/upload/100000';
     console.log(path)
     const errorContainer = document.querySelector('.error-container');
     const errorListElement = errorContainer.querySelector('.error-list');

@@ -18,6 +18,7 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
     implementation 'org.liquibase:liquibase-core:4.20.0'
+    implementation("io.minio:minio:8.5.9")
     implementation project(':db')
     implementation 'org.postgresql:postgresql'
     implementation "org.mapstruct:mapstruct:1.5.5.Final"
@@ -44,8 +45,8 @@ test {
 }
 
 jacoco {
-    toolVersion = "0.8.13" // можно указать версию явно
-    reportsDirectory = layout.buildDirectory.dir('customJacocoReportDir') // можно изменить путь
+    toolVersion = "0.8.13"
+    reportsDirectory = layout.buildDirectory.dir('customJacocoReportDir')
 }
 
 tasks.jacocoTestReport {
