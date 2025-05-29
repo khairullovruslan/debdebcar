@@ -1,9 +1,13 @@
 package ru.itis.khairullovruslan.entity;
 import jakarta.persistence.*;
+import lombok.Data;
+import lombok.ToString;
 
 import java.io.Serializable;
 
 @Entity
+@Data
+@ToString(exclude = {"route"})
 @Table(name = "route_intermediate_points")
 public class RouteIntermediatePointsEntity {
 
@@ -20,9 +24,10 @@ public class RouteIntermediatePointsEntity {
     @JoinColumn(name = "point_id", nullable = false)
     private PointEntity point;
 
+    @Column(name = "sequence", nullable = false)
+    private Integer sequence;
 
-
-
+    @Data
     @Embeddable
     public static class RouteIntermediatePointsId implements Serializable {
         @Column(name = "route_id", nullable = false)
@@ -31,8 +36,6 @@ public class RouteIntermediatePointsEntity {
         @Column(name = "point_id", nullable = false)
         private Long pointId;
 
-        @Column(name = "sequence", nullable = false)
-        private Integer sequence;
 
     }
 }
