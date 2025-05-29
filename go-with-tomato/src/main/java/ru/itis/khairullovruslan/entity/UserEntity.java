@@ -2,9 +2,15 @@ package ru.itis.khairullovruslan.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.ToString;
+
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Data
+@ToString(exclude = "trips")
 @Table(name = "users")
 public class UserEntity {
 
@@ -28,5 +34,14 @@ public class UserEntity {
 
     @Column(name = "photo_url", length = 256)
     private String photoUrl;
+
+    @Column(name = "deleted_at")
+    private LocalDateTime deleted_at;
+
+
+    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "participants")
+    private Set<TripEntity> trips = new HashSet<>();
+
+
 
 }

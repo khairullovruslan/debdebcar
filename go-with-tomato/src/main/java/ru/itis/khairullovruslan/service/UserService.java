@@ -3,13 +3,19 @@ package ru.itis.khairullovruslan.service;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 import ru.itis.khairullovruslan.dto.user.UserDTO;
 import ru.itis.khairullovruslan.dto.user.UserEditDTO;
+import ru.itis.khairullovruslan.dto.user.UserMetadataRequest;
+import ru.itis.khairullovruslan.entity.ReviewEntity;
 import ru.itis.khairullovruslan.entity.UserEntity;
 import ru.itis.khairullovruslan.repository.UserRepository;
 import ru.itis.khairullovruslan.util.mapper.UserMapper;
 
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -17,11 +23,42 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final MinioService minioService;
 
-    public Optional<UserDTO> getById(Long id){
+    public Optional<UserDTO> getById(Long id) {
         Optional<UserEntity> user = userRepository.findById(id);
-        return user.map(userMapper::toResponse);
+        if (user.isEmpty() || user.get().getDeleted_at() != null) {
+            throw new RuntimeException("not found");
+        }
+        return user.map(u -> userMapper.toResponse(u, minioService));
     }
+
+    @Transactional
+    public Optional<UserDTO> getBaseInfoAndMetadataById(Long id) {
+        Optional<UserEntity> userOpt = userRepository.findUserWithTripsAndReviews(id);
+
+        if (userOpt.isEmpty() || userOpt.get().getDeleted_at() != null) {
+            throw new RuntimeException("not found");
+        }
+
+        UserEntity user = userOpt.get();
+
+        List<ReviewEntity> allReviews = user.getTrips().stream()
+                .flatMap(trip -> trip.getReviews().stream())
+                .collect(Collectors.toList());
+
+        UserMetadataRequest metadata = UserMetadataRequest.builder()
+                .rating(calculateAverageRating(allReviews))
+                .reviewCount(allReviews.size())
+                .tripCount(user.getTrips().size())
+                .build();
+
+        UserDTO dto = userMapper.toResponse(user, minioService);
+        dto.setMetadata(metadata);
+
+        return Optional.of(dto);
+    }
+
 
 
     public void delete(Long id) {
@@ -31,7 +68,7 @@ public class UserService {
     @Transactional
     public void update(Long id, UserEditDTO userEdit) {
         Optional<UserEntity> user = userRepository.findById(id);
-        if (user.isEmpty()){
+        if (user.isEmpty() || user.get().getDeleted_at() != null) {
             throw new RuntimeException("not found");
         }
         UserEntity updatedUser = user.get();
@@ -40,4 +77,33 @@ public class UserService {
         updatedUser.setPhoneNumber(userEdit.phoneNumber());
         userRepository.save(updatedUser);
     }
+
+    @Transactional
+    public void updatePhoto(Long id, MultipartFile multipartFile) {
+        Optional<UserEntity> user = userRepository.findById(id);
+        if (user.isEmpty() || user.get().getDeleted_at() != null) {
+            throw new RuntimeException("not found");
+        }
+        UserEntity updatedUser = user.get();
+        updatedUser.setPhotoUrl(minioService.uploadFile(multipartFile));
+        userRepository.save(updatedUser);
+
+    }
+
+    @Transactional
+    public void softRemove(Long id) {
+        Optional<UserEntity> user = userRepository.findById(id);
+        if (user.isEmpty()) {
+            throw new RuntimeException("not found");
+        }
+        UserEntity updatedUser = user.get();
+        updatedUser.setDeleted_at(LocalDateTime.now());
+        userRepository.save(updatedUser);
+    }
+
+    private Double calculateAverageRating(List<ReviewEntity> allReviews) {
+        return Math.round(
+                allReviews.stream().mapToInt(ReviewEntity::getRating).sum() * 1.0 / allReviews.size() * 100) / 100.0;
+    }
+
 }

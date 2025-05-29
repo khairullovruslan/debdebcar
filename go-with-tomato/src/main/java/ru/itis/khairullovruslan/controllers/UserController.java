@@ -18,10 +18,14 @@ import java.util.Optional;
 public class UserController {
     private final UserService userService;
 
+
+
     @GetMapping("/{userId}")
     public String getById(@PathVariable("userId") Long id, Model model) {
-        Optional<UserDTO> user = userService.getById(id);
+        Optional<UserDTO> user = userService.getBaseInfoAndMetadataById(id);
         if (user.isEmpty()) return "redirect:/404";
+        // todo добавить сравнение
+        model.addAttribute("isOwner", true);
         model.addAttribute("user", user.get());
         return "profile";
     }
