@@ -1,8 +1,10 @@
 package ru.itis.khairullovruslan.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 
 @Entity
+@Getter
 @Table(name = "review")
 public class ReviewEntity {
 
