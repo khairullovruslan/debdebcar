@@ -1,4 +1,3 @@
-const contextPath = $('#contextId').val()
 let currentField;
 let routeArray = [];
 let start;
@@ -27,19 +26,15 @@ async function sendData() {
 
 
     console.log(data)
-    const path = contextPath + '/new-route';
+    const path = '/api/routes';
     $.ajax({
         url: path,
         type: 'POST',
         contentType: 'application/json',
         data: JSON.stringify(data),
         success: function (response) {
-            console.log('url ' + response.url)
-            if (response && response.url) {
-                window.location.href = response.url;
-            } else {
-                console.error('URL не найден в ответе:', response);
-            }
+                //todo убрать хардкод
+                window.location.href = "/routes/100000";
         },
         error: function (xhr, status, error) {
             console.error('Ошибка:', status, error);
@@ -61,7 +56,7 @@ function getInfo() {
         };
 
 
-        const path = contextPath + '/graph-hopper-api';
+        const path = '/api/routes/graph-hopper';
 
         const errorContainer = document.getElementById('error-container');
         const errorListElement = errorContainer.querySelector('.error-list');
@@ -170,7 +165,7 @@ function searchPoints() {
         $('#results').empty();
         return;
     }
-    const path = contextPath + "/points-search?q=" + encodeURIComponent(query);
+    const path = "/api/routes/points-search?q=" + encodeURIComponent(query);
 
     console.log(path);
     $.ajax({

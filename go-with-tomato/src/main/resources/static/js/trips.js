@@ -11,7 +11,7 @@ function filterSend() {
     const owner_tickets = $('#owner_tickets').val();
 
 
-    let path = contextPath + '/trips';
+    let path = '/trips';
     console.log(path)
     console.log(owner_tickets)
     const params = [];
@@ -50,11 +50,11 @@ function filterStatusSend(status) {
 }
 
 function clearFilter() {
-    window.location.href = contextPath + '/trips';
+    window.location.href = '/trips';
 }
 
 function openTrip(id) {
     console.log(id);
-    window.location.href = contextPath + '/trip/' + id;
+    window.location.href = '/trip/' + id;
 }
 

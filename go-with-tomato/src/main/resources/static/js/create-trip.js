@@ -1,18 +1,12 @@
-$(document).ready(function () {
-    $('#route-form').on('submit', function (event) {
-        event.preventDefault();
+function createTrip() {
 
         const tripData = {
             tripDateTime: $('#tripDateTime').val(),
             availableSeats: $('#availableSeats').val(),
             price: parseFloat($('#price').val())
         };
-        const contextPath = $('#contextId').val()
         const routeId = $('#routeId').val();
-
-        console.log(routeId);
-
-        const path = contextPath + '/create-trip?id=' + routeId;
+        const path = '/api/trips/' + routeId;
         console.log(path);
         const errorContainer = document.querySelector('.error-container');
         const errorListElement = errorContainer.querySelector('.error-list');
@@ -49,5 +43,4 @@ $(document).ready(function () {
                 errorContainer.style.display = 'block';
             }
         });
-    });
-});
+}
