@@ -40,8 +40,18 @@ databaseChangeLog:
   - include:
       file: DDL/20252905-change-trip-status-v2.sql
       relativeToChangelogFile: true
-
-
+  - include:
+      file: DDL/20252905-create_roles_table.sql
+      relativeToChangelogFile: true
+  - include:
+      file: DDL/20252905-create_users_roles_table.sql
+      relativeToChangelogFile: true
+  - include:
+      file: DML/20252905-insert_roles.sql
+      relativeToChangelogFile: true
+  - include:
+      file: DDL/20252905-add_not_null_constraint_for_photo.sql
+      relativeToChangelogFile: true
 
 
 
