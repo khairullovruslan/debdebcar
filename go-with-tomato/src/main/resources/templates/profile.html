@@ -18,7 +18,7 @@
 
     <header class="profile-header">
         <img th:src="${user.photoUrl}" alt="" width="200" height="200"/>
-        <a th:if="${isOwner}" th:href="@{/users/edit/{id}(id=${user.id})}" class="edit-button">
+        <a th:if="${isOwner}" th:href="@{/users/edit}" class="edit-button">
             <i class="fas fa-edit"></i> Редактировать
         </a>
 
@@ -29,7 +29,6 @@
 
         <div th:if="${isOwner}">
             <a th:href="@{/trips(owner_tickets=true)}" class="edit-button">Посмотреть ваши поездки</a>
-            <a th:href="@{/logout}" class="edit-button" style="background-color: red">Выйти</a>
         </div>
     </header>
 

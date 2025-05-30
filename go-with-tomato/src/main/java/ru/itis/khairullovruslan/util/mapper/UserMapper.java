@@ -12,6 +12,9 @@ public interface UserMapper {
     @Mapping(source = "photoUrl", qualifiedByName = "generatePhotoUrl", target = "photoUrl")
     UserDTO toResponse(UserEntity user, @Context MinioService s3Service);
 
+    UserDTO toResponseWithNotPhoto(UserEntity user);
+
+
     @Named("generatePhotoUrl")
     default String generatePhotoUrl(String id, @Context MinioService s3Service) {
         if (id == null) return null;

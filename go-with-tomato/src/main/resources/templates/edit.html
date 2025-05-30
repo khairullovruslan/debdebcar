@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" th:href="@{/img/favicon.png}" type="image/png">
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+    <link rel="icon" th:href="@{/security/img/favicon.png}" type="image/png">
     <title>Редактирование профиля</title>
 
     <!-- CSS -->
     <link rel="stylesheet" th:href="@{/edit.css}" type="text/css"/>
-<!--    <link rel="stylesheet" type="text/css" th:href="@{/trips.css}">-->
 
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js "></script>
@@ -20,6 +21,9 @@
 
 <div class="form-container">
     <div>
+        <!-- Добавляем скрытое поле для ID пользователя -->
+        <input type="hidden" id="userId" th:value="${user.id}">
+        
         <h4>Загрузить новую фотографию профиля</h4>
         <form id="uploadForm" enctype="multipart/form-data">
             <input type="file" name="image" accept="image/*" required/>
@@ -88,18 +92,17 @@
 
         <br/><br/>
 
-        <form th:action="@{/api/users/delete/100000}" method="post">
+
+        <div>
             <div class="button-container">
-                <button type="submit" style="background-color: #e70e0e">Удалить аккаунт</button>
+                <button onclick="deleteUser()" style="background-color: #e70e0e">Удалить аккаунт</button>
             </div>
-        </form>
+        </div>
     </div>
 </div>
-
+<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<input id="contextId" value="${contextPath}" hidden="hidden">
-
 <script th:src="@{/js/edit.js}"></script>
 <!-- Включение футера -->
 <div th:replace="~{base/footer :: footer}"></div>

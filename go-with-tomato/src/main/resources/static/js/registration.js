@@ -1,13 +1,11 @@
 function sendUserRegData() {
     const userRegData = {
-        loginUser: $('#login').val(),
+        login: $('#login').val(),
         password: $('#pwd').val(),
         email: $('#email').val(),
         phoneNumber: $('#phone').val()
     };
-    const contextPath = $('#contextId').val()
-
-    const path = contextPath + '/sign-up';
+    const path =  '/api/auth/sign-up';
 
     const errorContainer = document.querySelector('.error-container');
     const errorListElement = errorContainer.querySelector('.error-list');
@@ -21,7 +19,7 @@ function sendUserRegData() {
 
     const errors = [];
 
-    if (!userRegData.loginUser) {
+    if (!userRegData.login) {
         errors.push("Логин не может быть пустым.");
     }
     if (!userRegData.password) {
@@ -51,9 +49,7 @@ function sendUserRegData() {
         contentType: 'application/json',
         data: JSON.stringify(userRegData),
         success: function (response) {
-            if (response && response.url) {
-                window.location.href = response.url;
-            }
+                window.location.href = "/";
         },
         error: function (xhr) {
             const responseJson = JSON.parse(xhr.responseText);

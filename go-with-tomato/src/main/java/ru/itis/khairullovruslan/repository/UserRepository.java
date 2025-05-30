@@ -14,4 +14,13 @@ public interface UserRepository  extends JpaRepository<UserEntity, Long> {
             "LEFT JOIN FETCH u.trips t " +
             "LEFT JOIN FETCH t.reviews " +
             "WHERE u.id = :id")
-    Optional<UserEntity> findUserWithTripsAndReviews(@Param("id") Long id);}
+    Optional<UserEntity> findUserWithTripsAndReviews(@Param("id") Long id);
+
+    Optional<UserEntity> findByLogin(String login);
+    Optional<UserEntity> findByEmail(String login);
+
+
+    boolean existsByLogin(String login);
+
+    boolean existsByEmail(String email);
+}
