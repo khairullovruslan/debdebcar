@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome to GoWithTomato</title>
-    <link rel="stylesheet" type="text/css" th:href="@{/welcome.css}">
-    <link rel="icon" th:href="@{/img/favicon.png}" type="image/png">
+    <link rel="stylesheet" type="text/css" th:href="@{/security/welcome.css}">
+    <link rel="icon" th:href="@{/security/img/favicon.png}" type="image/png">
 </head>
 <body>
 
 <!-- Включение навигационной панели -->
 <div th:replace="~{base/navbar :: navbar}"></div>
 
-<header th:style="'background-image: url(' + @{/img/header-image.png} + ');'">
+<header th:style="'background-image: url(' + @{/security/img/header-image.png} + ');'">
     <h1>Платформа для Совместных Поездок</h1>
     <h2>Путешествуйте комфортно и дешево!</h2>
 </header>
