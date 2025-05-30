@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Вход</title>
-  <link rel="stylesheet" type="text/css" th:href="@{/login.css}">
+  <link rel="stylesheet" type="text/css" th:href="@{/security/login.css}">
 </head>
 
 <body>
@@ -36,7 +36,6 @@
 </div>
 
 <!-- Скрытый input для контекста -->
-<input id="contextId" th:value="${#request.contextPath}" hidden="hidden">
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script th:src="@{/js/login.js}"></script>

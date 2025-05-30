@@ -3,14 +3,10 @@ function sendUserLoginData(){
         login: $('#login').val(),
         password: $('#pwd').val(),
     };
-    const contextPath = $('#contextId').val()
-
-    const path = contextPath + '/login';
+    const path = '/api/auth/login';
 
     const errorContainer = document.querySelector('.error-container');
     const errorListElement = errorContainer.querySelector('.error-list');
-
-
     errorListElement.innerHTML = '';
     errorContainer.style.display = 'none';
 
@@ -38,12 +34,19 @@ function sendUserLoginData(){
         type: 'POST',
         contentType: 'application/json',
         data: JSON.stringify(userLoginData),
+        beforeSend: function() {
+            console.log('Отправка запроса на:', path);
+            console.log('Данные:', userLoginData);
+        },
         success: function (response) {
+            console.log('Успешный ответ:', response);
             if (response && response.url) {
                 window.location.href = response.url;
             }
         },
         error: function (xhr) {
+            console.log('Ошибка запроса:', xhr.status, xhr.statusText);
+            console.log('Полный ответ:', xhr.responseText);
             const responseJson = JSON.parse(xhr.responseText);
             console.log(responseJson)
 
