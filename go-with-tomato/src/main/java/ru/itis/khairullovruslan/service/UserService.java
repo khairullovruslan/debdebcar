@@ -9,6 +9,8 @@ import ru.itis.khairullovruslan.dto.user.UserEditDTO;
 import ru.itis.khairullovruslan.dto.user.UserMetadataRequest;
 import ru.itis.khairullovruslan.entity.ReviewEntity;
 import ru.itis.khairullovruslan.entity.UserEntity;
+import ru.itis.khairullovruslan.exception.UniqueArgumentException;
+import ru.itis.khairullovruslan.exception.UserNotFoundException;
 import ru.itis.khairullovruslan.repository.UserRepository;
 import ru.itis.khairullovruslan.util.mapper.UserMapper;
 
@@ -16,6 +18,9 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+
+import static ru.itis.khairullovruslan.util.validation.ValidationMessages.User.EMAIL_UNIQUE;
+import static ru.itis.khairullovruslan.util.validation.ValidationMessages.User.LOGIN_UNIQUE;
 
 @Service
 @RequiredArgsConstructor
@@ -70,6 +75,14 @@ public class UserService {
         Optional<UserEntity> user = userRepository.findById(id);
         if (user.isEmpty() || user.get().getDeleted_at() != null) {
             throw new RuntimeException("not found");
+        }
+        if (!user.get().getLogin().equals(userEdit.login()) &&
+                userRepository.existsByLogin(userEdit.login())) {
+            throw new UniqueArgumentException(LOGIN_UNIQUE);
+        }
+        if (!user.get().getEmail().equals(userEdit.email()) &&
+                userRepository.existsByEmail(userEdit.email())) {
+            throw new UniqueArgumentException(EMAIL_UNIQUE);
         }
         UserEntity updatedUser = user.get();
         updatedUser.setEmail(userEdit.email());
