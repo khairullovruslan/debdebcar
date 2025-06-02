@@ -45,7 +45,7 @@ public class AuthServiceImpl implements AuthService {
         user.setPassword(passwordEncoder.encode(registrationDTO.password()));
         user.setEmail(registrationDTO.email());
         user.setPhoneNumber(registrationDTO.phoneNumber());
-        user.setPhotoUrl(registrationDTO.photoUrl());
+        user.setPhotoUrl("d67c9a5f-ebcc-42ce-b91e-95047ab8e1aa-defaultProfilePhoto.png");
         Role userRole = roleRepository.findByName(ERole.ROLE_USER)
                 .orElseThrow(() -> new RuntimeException("Роль USER не найдена"));
         user.setRoles(new HashSet<>(Collections.singletonList(userRole)));

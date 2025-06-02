@@ -81,8 +81,6 @@ public class TripsController {
         if (chosen) {
             needFeedback = !reviewService.existsByUserIdAndTripId(currentUserId, tripId);
         }
-        System.out.println(chosen);
-        System.out.println(needFeedback);
         model.addAttribute("needFeedback", needFeedback);
         return "trip";
 

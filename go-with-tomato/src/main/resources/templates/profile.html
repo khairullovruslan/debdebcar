@@ -27,9 +27,6 @@
             <span th:text="${isOwner} ? 'Посмотреть созданные вами поездки' : 'Посмотреть поездки пользователя'"></span>
         </a>
 
-        <div th:if="${isOwner}">
-            <a th:href="@{/trips(owner_tickets=true)}" class="edit-button">Посмотреть ваши поездки</a>
-        </div>
     </header>
 
     <section class="user-info">
