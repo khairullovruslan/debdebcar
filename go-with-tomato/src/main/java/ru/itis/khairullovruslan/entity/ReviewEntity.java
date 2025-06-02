@@ -1,10 +1,14 @@
 package ru.itis.khairullovruslan.entity;
 
 import jakarta.persistence.*;
+import lombok.Data;
 import lombok.Getter;
+import lombok.ToString;
 
 @Entity
 @Getter
+@Data
+@ToString(exclude = {"user", "trip"})
 @Table(name = "review")
 public class ReviewEntity {
 
