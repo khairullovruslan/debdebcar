@@ -3,6 +3,10 @@ let routeArray = [];
 let start;
 let finish;
 var distance;
+const token = $("meta[name='_csrf']").attr("content");
+const header = $("meta[name='_csrf_header']").attr("content");
+const headers = {};
+headers[header] = token;
 
 function openModal(field) {
     currentField = field;
@@ -30,11 +34,11 @@ async function sendData() {
     $.ajax({
         url: path,
         type: 'POST',
+        headers: headers,
         contentType: 'application/json',
         data: JSON.stringify(data),
-        success: function (response) {
-                //todo убрать хардкод
-                window.location.href = "/routes/100000";
+        success: function () {
+                window.location.href = "/routes";
         },
         error: function (xhr, status, error) {
             console.error('Ошибка:', status, error);
@@ -88,6 +92,7 @@ function getInfo() {
         $.ajax({
             url: path,
             type: 'POST',
+            headers: headers,
             contentType: 'application/json',
             data: JSON.stringify(data),
             success: function (response) {
@@ -171,6 +176,7 @@ function searchPoints() {
     $.ajax({
         url: path,
         type: 'GET',
+        headers: headers,
         success: function (response) {
             $('#results').empty();
             if (Array.isArray(response) && response.length > 0) {
