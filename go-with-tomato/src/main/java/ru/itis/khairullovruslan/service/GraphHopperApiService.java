@@ -2,7 +2,9 @@ package ru.itis.khairullovruslan.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import ru.itis.khairullovruslan.config.property.GraphHopperApiProperties;
 import ru.itis.khairullovruslan.dto.GeoResponse;
 import ru.itis.khairullovruslan.dto.GraphInfoResponse;
 import ru.itis.khairullovruslan.dto.PointDTO;
@@ -21,28 +23,29 @@ import java.util.StringJoiner;
 
 
 @Service
+@RequiredArgsConstructor
 public class GraphHopperApiService {
     private final HttpClient httpClient = HttpClient.newHttpClient();
     private final ObjectMapper objectMapper = new ObjectMapper();
-    private final String KEY = "b29af11c-95d3-4c39-bdfb-338d3a986bbd";
+    private final GraphHopperApiProperties graphHopperApiProperties;
     private static final String HTTP_REQUEST_GET_COORD_POINT_BY_NAME = "https://graphhopper.com/api/1/geocode?q=%s&locale=ru&key=%s";
     private static final String HTTP_REQUEST_GET_ROUTE_INFO_BY_COORDS = "https://graphhopper.com/api/1/route?profile=car&locale=ru&points_encoded=false&key=%s&";
 
 
     public List<PointDTO> getPointsByName(String name) throws URISyntaxException, IOException, InterruptedException {
 
-        HttpResponse<String> response = httpSender(String.format(HTTP_REQUEST_GET_COORD_POINT_BY_NAME, name, KEY));
+        HttpResponse<String> response = httpSender(String.format(HTTP_REQUEST_GET_COORD_POINT_BY_NAME, name,
+                graphHopperApiProperties.getKey()));
         if (response.statusCode() == 200) {
             GeoResponse geoResponse = objectMapper.readValue(response.body(), new TypeReference<>() {
             });
             return geoResponse.pointDTOList();
         }
         throw new RuntimeException("Ошибка при получение информации маршрута");
-//        throw new GraphHopperApiException("Ошибка при получение информации маршрута");
     }
 
     public HashMap<String, String> getInfo(RouteDTO routeDTO) throws URISyntaxException, IOException, InterruptedException {
-        String url = String.format(HTTP_REQUEST_GET_ROUTE_INFO_BY_COORDS, KEY);
+        String url = String.format(HTTP_REQUEST_GET_ROUTE_INFO_BY_COORDS, graphHopperApiProperties.getKey());
 
         StringJoiner stringJoiner = convertRouteToUrl(routeDTO);
         HttpResponse<String> response = httpSender("%s%s".formatted(url, stringJoiner));
