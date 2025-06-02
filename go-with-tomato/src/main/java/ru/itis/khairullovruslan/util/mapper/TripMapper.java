@@ -1,7 +1,7 @@
 package ru.itis.khairullovruslan.util.mapper;
 
 import org.mapstruct.*;
-import ru.itis.khairullovruslan.dto.TripDTO;
+import ru.itis.khairullovruslan.dto.trip.TripDTO;
 import ru.itis.khairullovruslan.entity.TripEntity;
 import ru.itis.khairullovruslan.entity.TripStatus;
 

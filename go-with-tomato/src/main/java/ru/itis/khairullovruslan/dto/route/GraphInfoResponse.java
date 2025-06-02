@@ -1,4 +1,4 @@
-package ru.itis.khairullovruslan.dto;
+package ru.itis.khairullovruslan.dto.route;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;

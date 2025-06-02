@@ -4,7 +4,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import ru.itis.khairullovruslan.dto.ProfileDto;
+import ru.itis.khairullovruslan.dto.user.ProfileDto;
 import ru.itis.khairullovruslan.dto.user.UserDTO;
 import ru.itis.khairullovruslan.dto.user.UserEditDTO;
 import ru.itis.khairullovruslan.dto.user.UserMetadataRequest;

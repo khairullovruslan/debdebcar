@@ -4,10 +4,8 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
 import org.mapstruct.Named;
-import ru.itis.khairullovruslan.dto.PointDTO;
-import ru.itis.khairullovruslan.dto.route.RouteDTO;
+import ru.itis.khairullovruslan.dto.route.PointDTO;
 import ru.itis.khairullovruslan.entity.PointEntity;
-import ru.itis.khairullovruslan.entity.RouteEntity;
 import ru.itis.khairullovruslan.entity.RouteIntermediatePointsEntity;
 
 import java.util.List;

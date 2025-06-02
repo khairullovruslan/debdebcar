@@ -8,7 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.itis.khairullovruslan.dto.TripDTO;
+import ru.itis.khairullovruslan.dto.trip.TripDTO;
 import ru.itis.khairullovruslan.dto.trip.TripFilterRequest;
 import ru.itis.khairullovruslan.entity.RouteEntity;
 import ru.itis.khairullovruslan.entity.TripEntity;
