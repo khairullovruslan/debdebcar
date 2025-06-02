@@ -1,0 +1,30 @@
+### Редактирование профиля пользователя
+PUT http://{{host}}/api/users/edit
+Content-Type: application/json
+Cookie: {{auth_cookie}}
+X-XSRF-TOKEN: {{xsrf_token}}
+
+{
+  "login": "newlogin",
+  "firstName": "Новое Имя",
+  "lastName": "Новая Фамилия",
+  "email": "new.email@example.com"
+}
+
+### Удаление аккаунта пользователя
+POST http://{{host}}/api/users/delete
+Cookie: {{auth_cookie}}
+X-XSRF-TOKEN: {{xsrf_token}}
+
+### Загрузка фото профиля
+POST http://{{host}}/api/users/edit/upload
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+Cookie: {{auth_cookie}}
+X-XSRF-TOKEN: {{xsrf_token}}
+
+--WebAppBoundary
+Content-Disposition: form-data; name="image"; filename="profile.jpg"
+Content-Type: image/jpeg
+
+< ./test-data/profile.jpg
+--WebAppBoundary-- 

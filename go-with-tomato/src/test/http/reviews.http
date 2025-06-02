@@ -1,0 +1,10 @@
+### Создание нового отзыва для поездки
+POST http://{{host}}/api/reviews/create/trip/1
+Content-Type: application/json
+Cookie: {{auth_cookie}}
+X-XSRF-TOKEN: {{xsrf_token}}
+
+{
+  "rating": 5,
+  "comment": "Отличная поездка!"
+} 

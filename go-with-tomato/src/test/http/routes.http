@@ -1,0 +1,45 @@
+### Создание нового маршрута
+POST http://{{host}}/api/routes
+Content-Type: application/json
+Cookie: {{auth_cookie}}
+X-XSRF-TOKEN: {{xsrf_token}}
+
+{
+  "routeDTO": {
+    "startPoint": {
+      "name": "Казань",
+      "lat": 55.7887,
+      "lon": 49.1221
+    },
+    "endPoint": {
+      "name": "Москва",
+      "lat": 55.7558,
+      "lon": 37.6173
+    }
+  }
+}
+
+### Получение информации о маршруте через GraphHopper
+POST http://{{host}}/api/routes/graph-hopper
+Content-Type: application/json
+Cookie: {{auth_cookie}}
+X-XSRF-TOKEN: {{xsrf_token}}
+
+{
+  "routeDTO": {
+    "startPoint": {
+      "name": "Казань",
+      "lat": 55.7887,
+      "lon": 49.1221
+    },
+    "endPoint": {
+      "name": "Москва",
+      "lat": 55.7558,
+      "lon": 37.6173
+    }
+  }
+}
+
+### Поиск точек по названию
+GET http://{{host}}/api/routes/points-search?q=Казань
+Cookie: {{auth_cookie}} 

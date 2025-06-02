@@ -1,0 +1,27 @@
+### Создание новой поездки
+POST http://{{host}}/api/trips/1
+Content-Type: application/json
+Cookie: {{auth_cookie}}
+X-XSRF-TOKEN: {{xsrf_token}}
+
+{
+  "departureTime": "2024-03-20T10:00:00",
+  "availableSeats": 3,
+  "pricePerSeat": 1000,
+  "description": "Комфортная поездка на новом автомобиле"
+}
+
+### Бронирование места в поездке
+POST http://{{host}}/api/trips/take/1
+Cookie: {{auth_cookie}}
+X-XSRF-TOKEN: {{xsrf_token}}
+
+### Отмена бронирования пассажиром
+POST http://{{host}}/api/trips/cancel/1
+Cookie: {{auth_cookie}}
+X-XSRF-TOKEN: {{xsrf_token}}
+
+### Отмена поездки владельцем
+POST http://{{host}}/api/trips/owner/cancel/1
+Cookie: {{auth_cookie}}
+X-XSRF-TOKEN: {{xsrf_token}} 

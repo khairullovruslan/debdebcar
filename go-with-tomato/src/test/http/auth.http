@@ -1,0 +1,30 @@
+### Регистрация нового пользователя
+POST http://{{host}}/api/auth/sign-up
+Content-Type: application/json
+
+{
+  "login": "testuser",
+  "password": "password123",
+  "firstName": "Test",
+  "lastName": "User",
+  "email": "test@example.com"
+}
+
+### Вход в систему
+POST http://{{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "login": "testuser",
+  "password": "password123"
+}
+
+> {%
+    client.global.set("auth_cookie", response.headers.valuesOf("Set-Cookie").filter(h => h.includes("JSESSIONID"))[0]);
+    client.global.set("xsrf_token", response.headers.valuesOf("Set-Cookie").filter(h => h.includes("XSRF-TOKEN"))[0]);
+%}
+
+### Проверка аутентификации
+GET http://{{host}}/api/auth/check
+Cookie: {{auth_cookie}}
+X-XSRF-TOKEN: {{xsrf_token}}
