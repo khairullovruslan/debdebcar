@@ -1,0 +1,3 @@
+ALTER TABLE point
+    ALTER COLUMN state DROP NOT NULL,
+    ALTER COLUMN osm_value DROP NOT NULL;
