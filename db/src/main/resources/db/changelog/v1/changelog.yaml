@@ -52,7 +52,8 @@ databaseChangeLog:
   - include:
       file: DDL/20252905-add_not_null_constraint_for_photo.sql
       relativeToChangelogFile: true
-
-
+  - include:
+      file: DDL/20253005-drop_not_null_column_constraint.sql
+      relativeToChangelogFile: true
 
 
