@@ -3,14 +3,18 @@ package ru.itis.khairullovruslan.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.ToString;
+import lombok.EqualsAndHashCode;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
 @Data
-@ToString(exclude = "trips")
+@ToString(exclude = {"trips", "roles"})
+@EqualsAndHashCode(exclude = {"trips", "roles"})
 @Table(name = "users")
 public class UserEntity {
 
@@ -38,9 +42,11 @@ public class UserEntity {
     @Column(name = "deleted_at")
     private LocalDateTime deleted_at;
 
-
     @ManyToMany(fetch = FetchType.LAZY, mappedBy = "participants")
     private Set<TripEntity> trips = new HashSet<>();
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<TripEntity> createdTrips = new HashSet<>();
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
@@ -49,7 +55,4 @@ public class UserEntity {
             inverseJoinColumns = @JoinColumn(name = "role_id")
     )
     private Set<Role> roles = new HashSet<>();
-
-
-
 }

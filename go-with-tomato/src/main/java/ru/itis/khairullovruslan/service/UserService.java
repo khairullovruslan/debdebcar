@@ -4,6 +4,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import ru.itis.khairullovruslan.dto.ProfileDto;
 import ru.itis.khairullovruslan.dto.user.UserDTO;
 import ru.itis.khairullovruslan.dto.user.UserEditDTO;
 import ru.itis.khairullovruslan.dto.user.UserMetadataRequest;
@@ -12,6 +13,7 @@ import ru.itis.khairullovruslan.entity.UserEntity;
 import ru.itis.khairullovruslan.exception.UniqueArgumentException;
 import ru.itis.khairullovruslan.exception.UserNotFoundException;
 import ru.itis.khairullovruslan.repository.UserRepository;
+import ru.itis.khairullovruslan.util.mapper.ReviewMapper;
 import ru.itis.khairullovruslan.util.mapper.UserMapper;
 
 import java.time.LocalDateTime;
@@ -29,6 +31,7 @@ public class UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final MinioService minioService;
+    private final ReviewMapper reviewMapper;
 
     public Optional<UserDTO> getById(Long id) {
         Optional<UserEntity> user = userRepository.findById(id);
@@ -39,29 +42,34 @@ public class UserService {
     }
 
     @Transactional
-    public Optional<UserDTO> getBaseInfoAndMetadataById(Long id) {
+    public Optional<ProfileDto> getBaseInfoAndMetadataById(Long id) {
         Optional<UserEntity> userOpt = userRepository.findUserWithTripsAndReviews(id);
 
         if (userOpt.isEmpty() || userOpt.get().getDeleted_at() != null) {
-            throw new RuntimeException("not found");
+            throw new UserNotFoundException("not found");
         }
 
         UserEntity user = userOpt.get();
 
-        List<ReviewEntity> allReviews = user.getTrips().stream()
+        List<ReviewEntity> allReviews = user.getCreatedTrips().stream()
                 .flatMap(trip -> trip.getReviews().stream())
                 .collect(Collectors.toList());
 
         UserMetadataRequest metadata = UserMetadataRequest.builder()
                 .rating(calculateAverageRating(allReviews))
                 .reviewCount(allReviews.size())
-                .tripCount(user.getTrips().size())
+                .tripCount(user.getCreatedTrips().size())
                 .build();
 
         UserDTO dto = userMapper.toResponse(user, minioService);
         dto.setMetadata(metadata);
+        ProfileDto profileDto = ProfileDto
+                .builder()
+                .userDTO(dto)
+                .reviewDTO(allReviews.stream().map(reviewMapper::toResponse).toList())
+                .build();
 
-        return Optional.of(dto);
+        return Optional.of(profileDto);
     }
 
 

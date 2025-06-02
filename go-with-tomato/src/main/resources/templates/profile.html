@@ -71,11 +71,11 @@
     <h2>Отзывы:</h2>
 
     <div class="review-list">
-        <div th:if="${#lists.isEmpty(user.reviews)}">
+        <div th:if="${#lists.isEmpty(reviews)}">
             <p class="no-review">Нет отзывов.</p>
         </div>
 
-        <div th:each="review, iterStat : ${user.reviews}" class="review-card">
+        <div th:each="review, iterStat : ${reviews}" class="review-card">
             <div class="review-body">
                 <div class="review-author">
                     <p><strong style="color: black">Автор: </strong><span th:text="${review.owner.login}"></span></p>
