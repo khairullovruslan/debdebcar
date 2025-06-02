@@ -1,13 +1,17 @@
 package ru.itis.khairullovruslan.controllers.rest;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import ru.itis.khairullovruslan.dto.PointDTO;
 import ru.itis.khairullovruslan.dto.route.NewRouteResponse;
 import ru.itis.khairullovruslan.dto.route.RouteDTO;
+import ru.itis.khairullovruslan.security.UserDetailsImpl;
 import ru.itis.khairullovruslan.service.GraphHopperApiService;
 import ru.itis.khairullovruslan.service.RouteService;
+import ru.itis.khairullovruslan.util.SecurityUtils;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -22,8 +26,10 @@ public class RouteRestController {
     private final RouteService routeService;
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void create(@RequestBody NewRouteResponse routeResponse){
-        routeService.save(routeResponse.routeDTO());
+    public void create(@RequestBody @Valid NewRouteResponse routeResponse,
+                       @AuthenticationPrincipal UserDetailsImpl userDetails
+                       ){
+        routeService.save(SecurityUtils.getCurrentUserId(userDetails), routeResponse.routeDTO());
 
 
     }
@@ -31,7 +37,6 @@ public class RouteRestController {
     @PostMapping("/graph-hopper")
     @ResponseStatus(HttpStatus.OK)
     public HashMap<String, String> getInfo(@RequestBody NewRouteResponse newRouteResponse) throws URISyntaxException, IOException, InterruptedException {
-        System.out.println(newRouteResponse);
         return graphHopperApiService.getInfo(newRouteResponse.routeDTO());
     }
 

@@ -22,7 +22,7 @@ import java.util.Map;
 
 import static ru.itis.khairullovruslan.util.validation.ValidationMessages.Photo.FILE_SIZE_EXCEEDED;
 
-@RestControllerAdvice
+@RestControllerAdvice(basePackages = {"ru.itis.khairullovruslan.controllers.rest"})
 public class RestGlobalExceptionHandler {
 
 
@@ -43,7 +43,7 @@ public class RestGlobalExceptionHandler {
         return ExceptionMessage
                 .builder()
                 .exceptionName(exception.getClass().getSimpleName())
-                .message(exception.getMessage())
+                .message("Некорретные данные")
                 .build();
     }
 
