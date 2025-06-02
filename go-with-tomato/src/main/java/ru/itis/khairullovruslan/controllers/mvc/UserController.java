@@ -1,4 +1,4 @@
-package ru.itis.khairullovruslan.controllers;
+package ru.itis.khairullovruslan.controllers.mvc;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import ru.itis.khairullovruslan.dto.ProfileDto;
 import ru.itis.khairullovruslan.dto.user.UserDTO;
 import ru.itis.khairullovruslan.exception.UserNotFoundException;
 import ru.itis.khairullovruslan.security.UserDetailsImpl;
@@ -24,11 +25,13 @@ public class UserController {
 
     @GetMapping("/{userId}")
     public String getById(@AuthenticationPrincipal UserDetailsImpl userDetails, @PathVariable("userId") Long id, Model model) {
-        Optional<UserDTO> user = userService.getBaseInfoAndMetadataById(id);
-        if (user.isEmpty()) return "redirect:/404";
+        Optional<ProfileDto> profileDto = userService.getBaseInfoAndMetadataById(id);
+        if (profileDto.isEmpty()) return "redirect:/404";
         model.addAttribute("isOwner",
-                Objects.equals(SecurityUtils.getCurrentUserId(userDetails), user.get().getId()));
-        model.addAttribute("user", user.get());
+                Objects.equals(SecurityUtils.getCurrentUserId(userDetails), profileDto.get().userDTO().getId()));
+        model.addAttribute("user", profileDto.get().userDTO());
+        model.addAttribute("reviews", profileDto.get().reviewDTO());
+
         return "profile";
     }
 

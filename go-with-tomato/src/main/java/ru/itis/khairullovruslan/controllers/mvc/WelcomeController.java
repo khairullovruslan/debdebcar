@@ -1,4 +1,4 @@
-package ru.itis.khairullovruslan.controllers;
+package ru.itis.khairullovruslan.controllers.mvc;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
