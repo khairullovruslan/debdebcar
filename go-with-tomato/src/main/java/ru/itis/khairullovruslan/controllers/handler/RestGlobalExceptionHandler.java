@@ -1,5 +1,6 @@
 package ru.itis.khairullovruslan.controllers.handler;
 
+import io.swagger.v3.oas.annotations.Hidden;
 import org.springframework.context.MessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,6 +23,7 @@ import java.util.Map;
 
 import static ru.itis.khairullovruslan.util.validation.ValidationMessages.Photo.FILE_SIZE_EXCEEDED;
 
+@Hidden
 @RestControllerAdvice(basePackages = {"ru.itis.khairullovruslan.controllers.rest"})
 public class RestGlobalExceptionHandler {
 

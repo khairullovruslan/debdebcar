@@ -1,9 +1,11 @@
 package ru.itis.khairullovruslan.controllers.handler;
 
+import io.swagger.v3.oas.annotations.Hidden;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+@Hidden
 @ControllerAdvice(basePackages = {"ru.itis.khairullovruslan.controllers.mvc"})
 public class GlobalExceptionHandler {
 

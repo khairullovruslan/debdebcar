@@ -2,7 +2,6 @@ package ru.itis.khairullovruslan.controllers.rest;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,7 +14,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RestController;
+import ru.itis.khairullovruslan.controllers.rest.api.AuthApi;
 import ru.itis.khairullovruslan.dto.user.UserLoginDTO;
 import ru.itis.khairullovruslan.dto.user.UserRegistrationDTO;
 import ru.itis.khairullovruslan.service.AuthService;
@@ -24,9 +24,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/auth")
 @RequiredArgsConstructor
-public class AuthRestController {
+public class AuthRestController implements AuthApi {
 
     private static final Logger log = LoggerFactory.getLogger(AuthRestController.class);
 
@@ -34,7 +33,7 @@ public class AuthRestController {
     private final AuthService authService;
 
 
-    @GetMapping("/check")
+    @Override
     public ResponseEntity<?> checkAuth() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         Map<String, Object> response = new HashMap<>();
@@ -50,8 +49,8 @@ public class AuthRestController {
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/login")
-    public ResponseEntity<?> signIn(@RequestBody UserLoginDTO userLoginDTO, HttpServletRequest request) {
+    @Override
+    public ResponseEntity<?> signIn(UserLoginDTO userLoginDTO, HttpServletRequest request) {
         log.info("Получен запрос на вход с логином: {}", userLoginDTO.login());
 
         try {
@@ -83,8 +82,8 @@ public class AuthRestController {
         }
     }
 
-    @PostMapping("/sign-up")
-    public ResponseEntity<?> signUp(@Valid @RequestBody UserRegistrationDTO registrationDTO) {
+    @Override
+    public ResponseEntity<?> signUp(UserRegistrationDTO registrationDTO) {
         log.info("Получен запрос на регистрацию пользователя с логином: {}", registrationDTO.login());
 
 

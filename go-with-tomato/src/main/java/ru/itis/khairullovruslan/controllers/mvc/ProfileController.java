@@ -6,8 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import ru.itis.khairullovruslan.dto.ProfileDto;
-import ru.itis.khairullovruslan.dto.user.UserDTO;
+import ru.itis.khairullovruslan.dto.user.ProfileDto;
 import ru.itis.khairullovruslan.security.UserDetailsImpl;
 import ru.itis.khairullovruslan.service.UserService;
 

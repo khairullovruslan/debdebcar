@@ -5,9 +5,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import ru.itis.khairullovruslan.config.property.GraphHopperApiProperties;
-import ru.itis.khairullovruslan.dto.GeoResponse;
-import ru.itis.khairullovruslan.dto.GraphInfoResponse;
-import ru.itis.khairullovruslan.dto.PointDTO;
+import ru.itis.khairullovruslan.dto.route.GeoResponse;
+import ru.itis.khairullovruslan.dto.route.GraphInfoResponse;
+import ru.itis.khairullovruslan.dto.route.PointDTO;
 import ru.itis.khairullovruslan.dto.route.RouteDTO;
 
 import java.io.IOException;

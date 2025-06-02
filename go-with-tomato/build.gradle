@@ -15,7 +15,8 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-aop'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     testImplementation 'org.junit.jupiter:junit-jupiter'
-    implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springDocVersion}"
+    implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0"
+    implementation "org.springdoc:springdoc-openapi-starter-common:2.3.0"
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
     implementation "org.liquibase:liquibase-core:${liquibaseVersion}"
     implementation "io.minio:minio:${minioVersion}"
@@ -28,16 +29,13 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.testcontainers:postgresql'
     testImplementation 'org.testcontainers:junit-jupiter'
-
 }
-
 
 dependencyManagement {
     imports {
         mavenBom "org.springframework.boot:spring-boot-dependencies:${springVersion}"
     }
 }
-
 
 test {
     useJUnitPlatform()

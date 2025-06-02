@@ -39,7 +39,7 @@ public class SecurityConfig {
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                         .ignoringRequestMatchers("/api/auth/**"))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/auth/login", "/auth/sign-up", "/security/**", "/js/**", "/css/**", "/img/**").permitAll()
+                        .requestMatchers("/swagger-ui.html",  "/auth/login", "/auth/sign-up", "/security/**", "/js/**", "/css/**", "/img/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/users/**").permitAll()
                         .requestMatchers("/api/users/edit/**").authenticated()
