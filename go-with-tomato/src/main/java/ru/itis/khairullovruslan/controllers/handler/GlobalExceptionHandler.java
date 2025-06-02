@@ -12,12 +12,15 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NoResourceFoundException.class)
     public final String onNotFound(NoResourceFoundException exception) {
         System.out.println("не найдено");
-        return "error/403";
+        return "error404";
     }
-
+    @ExceptionHandler(IllegalArgumentException.class)
+    public final String illegal(IllegalArgumentException exception) {
+        return "error400";
+    }
     @ExceptionHandler(Exception.class)
     public final String onAllExceptions(Exception exception) {
         exception.printStackTrace();
-        return "error/500";
+        return "error500";
     }
 }
