@@ -30,8 +30,8 @@ public class RepositoryLoggingAspect {
             long before = System.nanoTime();
             Object retVal = proceedingJoinPoint.proceed();
             long after = System.nanoTime();
-            log.info("method - {} with parameters - {} returned {} - {} ns",
-                    methodName, methodParams, retVal != null ? retVal.toString() : "null", after - before);
+            log.info("method - {} with parameters - {}  {} ns",
+                    methodName, methodParams, "null", after - before);
             return retVal;
 
         } catch (Throwable e) {
