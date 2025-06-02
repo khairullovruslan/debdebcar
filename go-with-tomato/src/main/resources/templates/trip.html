@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Поездка</title>
-
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 
@@ -19,8 +20,8 @@
 <!-- Основной контент -->
 <div class="container">
     <div class="header">
-<!--        <h1 th:text="${trip.tripDateTimeFormatted}">Дата и время поездки</h1>-->
-        <span class="date" th:text="${tripInfo}">Дополнительная информация</span><br>
+        <h1 th:text="${trip.tripDateTimeFormatted}">Дата и время поездки</h1>
+        <br>
         <span class="date" th:text="'Свободных мест - ' + ${trip.availableSeats}">Свободных мест</span>
     </div>
 
@@ -55,50 +56,60 @@
 
     <div class="passenger-info">
         <h2>Пассажиры</h2>
-        <div class="trip-details" th:if="${not #lists.isEmpty(members)}">
-            <span th:each="member : ${members}" th:text="${member.login + ' (' + member.email + ')'}"></span><br>
+        <div class="trip-details" th:if="${not #lists.isEmpty(trip.participants)}">
+            <span th:each="member : ${trip.participants}"
+                  th:text="${member.login + ' (' + member.email + ')'}"></span><br>
         </div>
-        <div class="trip-details" th:unless="${not #lists.isEmpty(members)}">
+        <div class="trip-details" th:unless="${not #lists.isEmpty(trip.participants)}">
             <span>Видимо, еще никого нет. Будьте первыми!</span>
         </div>
     </div>
 
+    <div class="price-section">
+        <span class="price" th:text="${trip.price + ' ₽'}">Цена</span>
+    </div>
+
+
     <!-- Кнопки управления -->
-    <div th:switch="${trip.status}">
-        <div th:case="'cancelled'">
-            <!-- Ничего не выводим -->
+    <div th:if="${trip.status.name == 'CANCELLED'}">
+        <span>Поездка отменена!</span>
+    </div>
+
+    <div th:if="${trip.status.name == 'COMPLETED'}">
+        <span>Поездка завершена!</span>
+        <div th:if="${needFeedback}">
+            <button style="color: white" class="button" type="submit"
+                    onclick=sendFeedback()>
+                Братанчик, оставь отзыв!
+            </button>
         </div>
+        <div th:if="${!needFeedback}">
+            <span>Вы уже оставили отзыв!</span>
+
+        </div>
+    </div>
+    <div th:if="${trip.status.name == 'AVAILABLE'}">
         <div th:if="${owner}">
-            <input id="tripId" th:value="${trip.id}" type="hidden">
             <button class="button cancellation" style="color: white" onclick="sendPutMethod()">Отменить поездку</button>
         </div>
 
         <div th:if="${chosen}">
-
-            <div th:if="${trip.status == 'completed'}">
-                <button class="button" style="color: white" type="submit"
-                        th:onclick="'window.location.href=\'' + @{/review(trip=${trip.id})} + '\''">
-                    Братанчик, оставь отзыв!
-                </button>
-            </div>
-            <div th:if="${trip.status == 'available' and leaveFeedback}">
-                <button class="button" style="color: white" type="submit" disabled>Вы уже забронировали</button>
-            </div>
+            <button class="button cancellation" style="color: white" onclick="cancelBooking()">Отменить бронирование
+            </button>
         </div>
-
-        <div th:if="${trip.availableSeats > 0 and not chosen and trip.status == 'available'}">
-            <form th:action="@{/trip/{id}(id=${trip.id})}" method="post" class="price-section">
-                <span class="price" th:text="${trip.price + ' ₽'}">Цена</span>
-                <button class="button" type="submit">Забронировать</button>
-            </form>
+        <div th:if="${trip.availableSeats > 0 and not chosen}">
+            <button class="button" onclick="takePlace()">Забронировать</button>
         </div>
-
-        <div th:default>
+        <div th:if="${trip.availableSeats < 0 and not chosen}">
             <span>Мест не осталось. Попробуйте позже</span>
         </div>
+
     </div>
+
 </div>
 
+<!-- Hidden input for tripId -->
+<input id="tripId" th:value="${trip.id}" type="hidden">
 
 <!-- jQuery и JS -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>

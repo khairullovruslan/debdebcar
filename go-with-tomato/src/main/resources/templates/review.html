@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзыв</title>
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+    <link rel="stylesheet" th:href="@{/review.css}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Вставка навигационной панели -->
+<div th:replace="~{base/navbar :: navbar}"></div>
+
+<div class="container">
+    <!-- Проверка наличия trip -->
+    <div th:if="${trip != null}">
+        <div class="trip-card" th:classappend="${trip.status == 'cancelled'} ? ' cancelled' : ''">
+            <div class="details">
+                <h2 th:text="'From: ' + ${trip.route.start.name} + ' To: ' + ${trip.route.finish.name}">From: Moscow To: Sochi</h2>
+                <div class="description">
+                    <p th:text="${trip.tripDateTimeFormatted}">Дата поездки</p>
+                    <p th:text="'Свободных мест: ' + ${trip.availableSeats}">Свободных мест: 5</p>
+                </div>
+                <div class="route">
+                    <p th:text="'Маршрут: Старт: ' + ${trip.route.start.name} + ', Финиш: ' + ${trip.route.finish.name}">Маршрут</p>
+                </div>
+            </div>
+            <input id="tripId" th:value="${trip.id}" type="hidden">
+            <div class="price" th:text="${trip.price} + ' ₽'">1000 ₽</div>
+        </div>
+
+        <div class="review-form">
+            <h3>Оставьте отзыв</h3>
+
+            <div>
+                <div class="rating">
+                    <div class="rating-area">
+                        <!-- Рейтинг -->
+                        <input type="radio" id="star-5" name="rating" value="5"
+                               th:checked="${review?.rating == 5}"
+                               th:disabled="${review != null}">
+                        <label for="star-5"></label>
+
+                        <input type="radio" id="star-4" name="rating" value="4"
+                               th:checked="${review?.rating == 4}"
+                               th:disabled="${review != null}">
+                        <label for="star-4"></label>
+
+                        <input type="radio" id="star-3" name="rating" value="3"
+                               th:checked="${review?.rating == 3}"
+                               th:disabled="${review != null}">
+                        <label for="star-3"></label>
+
+                        <input type="radio" id="star-2" name="rating" value="2"
+                               th:checked="${review?.rating == 2}"
+                               th:disabled="${review != null}">
+                        <label for="star-2"></label>
+
+                        <input type="radio" id="star-1" name="rating" value="1"
+                               th:checked="${review?.rating == 1}"
+                               th:disabled="${review != null}">
+                        <label for="star-1"></label>
+                    </div>
+                </div>
+
+                <!-- Текст отзыва -->
+                <textarea class="review-text" name="review" placeholder="Ваш отзыв..." required
+                          th:disabled="${review != null}"
+                          th:text="${review != null} ? ${review.description} : ''">Ваш отзыв...
+                </textarea>
+
+                <!-- Кнопка отправки отзыва -->
+                <button class="submit-button" onclick="sendReview()"
+                        th:style="${review != null} ? 'display:none;' : ''">Отправить отзыв</button>
+
+                <!-- Блок ошибок -->
+                <div id="error-container" class="error-container" style="display:none;">
+                    <ul class="error-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Если поездка не найдена -->
+    <div th:unless="${trip != null}">
+        <p class="no-trips">Поездка не найдена.</p>
+    </div>
+</div>
+
+<script th:src="@{/js/review.js}"></script>
+
+<!-- Вставка футера -->
+<div th:replace="~{base/footer :: footer}"></div>
+
+</body>
+</html>

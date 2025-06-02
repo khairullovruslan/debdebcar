@@ -26,9 +26,9 @@
             <button id="search-btn" onclick="filterSend()">Поиск</button>
         </div>
         <div id="filter-status" class="filter-container">
-            <button class="status-btn" onclick="filterStatusSend('available')">Активные</button>
-            <button class="status-btn" onclick="filterStatusSend('cancelled')">Отмененные</button>
-            <button class="status-btn" onclick="filterStatusSend('completed')">Завершенные</button>
+            <button class="status-btn" onclick="filterStatusSend('AVAILABLE')">Активные</button>
+            <button class="status-btn" onclick="filterStatusSend('CANCELLED')">Отмененные</button>
+            <button class="status-btn" onclick="filterStatusSend('COMPLETED')">Завершенные</button>
             <button class="status-btn" onclick="clearFilter()">Очистить фильтр</button>
         </div>
     </div>
@@ -39,7 +39,7 @@
         <!-- Проверка на наличие списка поездок -->
         <div th:if="${not #lists.isEmpty(tripList)}">
             <div th:each="trip : ${tripList}" class="trip-card"
-                 th:style="${trip.status == 'cancelled'} ? 'background-color: red;' : ''"
+                 th:style="${trip.status == 'CANCELLED'} ? 'background-color: red;' : ''"
                  th:onclick="|openTrip(${trip.id})|">
                 <div class="details">
                     <h2>From: <span th:text="${trip.route.start.name}"></span> To: <span th:text="${trip.route.finish.name}"></span></h2>

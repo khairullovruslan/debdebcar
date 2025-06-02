@@ -1,26 +1,60 @@
-function sendPutMethod() {
+const token = $("meta[name='_csrf']").attr("content");
+const header = $("meta[name='_csrf_header']").attr("content");
+const headers = {};
+headers[header] = token;
+const tripId = document.getElementById('tripId').value;
 
-    console.log("put method ....")
-    const contextPath = $('#contextId').val()
-    const tripId = $('#tripId').val();
-    console.log(tripId)
+function takePlace() {
 
-    const path = contextPath + '/trip/' + tripId;
+    const path = '/api/trips/take/' + tripId
 
     $.ajax({
         url: path,
-        type: 'PUT',
+        type: 'POST',
+        headers: headers,
         contentType: 'application/json',
-        success: function (response) {
-            if (response && response.url) {
-                window.location.href = response.url;
-            } else {
-                console.error('URL не найден в ответе:', response);
-            }
+        success: function () {
+            window.location.reload();
         },
         error: function (xhr, status, error) {
             console.error('Ошибка:', status, error);
         }
 
     })
+}
+
+function cancelBooking() {
+
+    $.ajax({
+        url: `/api/trips/cancel/${tripId}`,
+        type: 'POST',
+        headers: headers,
+        contentType: 'application/json',
+        success: function () {
+            window.location.reload();
+        },
+        error: function (xhr) {
+            alert(xhr.responseJSON?.message || 'Произошла ошибка при отмене бронирования');
+        }
+    });
+}
+
+function sendPutMethod() {
+
+    $.ajax({
+        url: `/api/trips/owner/cancel/${tripId}`,
+        type: 'POST',
+        headers: headers,
+        contentType: 'application/json',
+        success: function () {
+            window.location.reload();
+        },
+        error: function (xhr) {
+            alert(xhr.responseJSON?.message || 'Произошла ошибка при отмене поездки');
+        }
+    });
+}
+
+function sendFeedback() {
+    window.location.href='/reviews/trip/' + tripId
 }

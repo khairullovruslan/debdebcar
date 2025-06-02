@@ -1,3 +1,7 @@
+const token = $("meta[name='_csrf']").attr("content");
+const header = $("meta[name='_csrf_header']").attr("content");
+const headers = {};
+headers[header] = token;
 function sendReview() {
 
     const reviewData = {
@@ -5,8 +9,6 @@ function sendReview() {
         reviewText: $('textarea[name="review"]').val()
     };
     console.log('Данные отзыва:', reviewData);
-
-    const contextPath = $('#contextId').val()
 
     const tripId = $('#tripId').val();
 
@@ -36,34 +38,38 @@ function sendReview() {
 
 
 
-    const path = contextPath + '/review?trip=' + tripId;
+    const path = '/api/reviews/create/trip/' + tripId
     $.ajax({
         url: path,
         type: 'POST',
+        headers: headers,
         contentType: 'application/json',
         data: JSON.stringify(reviewData),
-        success: function (response) {
-            if (response && response.url) {
-                window.location.href = response.url;
-            }
-            else if(response && response.error){
-                console.log("ошибочка " + response.error);
-            }
-            else {
-                console.error('URL не найден в ответе:', response);
-            }
+        success: function () {
+            window.location.reload();
         },
         error: function (xhr) {
+            console.log("ощиииибка")
             const responseJson = JSON.parse(xhr.responseText);
-            console.log(responseJson)
+            console.log(responseJson);
 
-            const errorList = responseJson.error.split(", ");
-            console.log(errorList)
-            errorList.forEach(function (error) {
+            errorListElement.innerHTML = '';
+
+            if (responseJson.errors) {
+                Object.entries(responseJson.errors).forEach(([field, messages]) => {
+                    messages.forEach(message => {
+                        const li = document.createElement('li');
+                        li.textContent = message;
+                        errorListElement.appendChild(li);
+                    });
+                });
+            }
+            // Если есть общее сообщение об ошибке
+            else if (responseJson.message) {
                 const li = document.createElement('li');
-                li.textContent = error;
+                li.textContent = responseJson.message;
                 errorListElement.appendChild(li);
-            });
+            }
 
             errorContainer.style.display = 'block';
 

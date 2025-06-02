@@ -29,7 +29,7 @@
 
 <div class="container">
     <div class="create-route-button">
-<!--        todo убрать хардкод-->
+        <!--        todo убрать хардкод-->
         <a th:href="@{/routes/100000/create}" class="btn">Создать маршрут</a>
     </div>
 
@@ -61,16 +61,15 @@
                     <p th:text="${route.distance + ' км'}"></p>
                 </div>
 
-                <!--                <input id="id" th:value="${route.id}" hidden="hidden">-->
-                <!--            </div>-->
-            </div>
+                <input id="id" th:value="${route.id}" hidden="hidden">
+        </div>
 
-            <!-- Если routeList пустой -->
-            <div th:if="${#lists.isEmpty(routeList)}">
-                <p class="no-trips">Нет доступных маршрутов.</p>
-            </div>
+        <!-- Если routeList пустой -->
+        <div th:if="${#lists.isEmpty(routeList)}">
+            <p class="no-trips">Нет доступных маршрутов.</p>
         </div>
     </div>
+</div>
 </div>
 
 
