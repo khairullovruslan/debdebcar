@@ -1,6 +1,7 @@
 package ru.itis.khairullovruslan.dto.trip;
 
 import lombok.Builder;
+import ru.itis.khairullovruslan.entity.TripStatus;
 
 import java.time.LocalDate;
 
@@ -12,7 +13,8 @@ public record TripFilterRequest(
         Integer count,
         String organizer,
         Integer page,
-        Integer limit
+        Integer limit,
+        TripStatus status
 
 
 ) {

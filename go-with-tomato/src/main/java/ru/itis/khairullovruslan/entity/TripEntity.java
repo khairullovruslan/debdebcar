@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.Getter;
 import lombok.ToString;
+import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -14,6 +15,7 @@ import java.util.Set;
 @Entity
 @Data
 @ToString(exclude = {"route", "user", "participants", "reviews"})
+@EqualsAndHashCode(exclude = {"route", "user", "participants", "reviews"})
 @Table(name = "trip")
 public class TripEntity {
 
