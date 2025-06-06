@@ -21,6 +21,16 @@ import ru.itis.khairullovruslan.dto.user.UserRegistrationDTO;
 @Tag(name = "Аутентификация", description = "Endpoints для регистрации, входа и проверки аутентификации")
 public interface AuthApi {
 
+    @Operation(summary = "Проверка ролей пользователя",
+            description = "Возвращает список ролей текущего пользователя")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Успешная проверка",
+                    content = @Content(schema = @Schema(implementation = Object.class))),
+            @ApiResponse(responseCode = "401", description = "Пользователь не аутентифицирован")
+    })
+    @GetMapping("/check-roles")
+    ResponseEntity<?> checkRoles();
+
     @Operation(summary = "Проверка статуса аутентификации",
             description = "Проверяет, аутентифицирован ли текущий пользователь")
     @ApiResponses(value = {

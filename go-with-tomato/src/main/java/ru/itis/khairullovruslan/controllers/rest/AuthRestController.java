@@ -11,6 +11,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
@@ -21,7 +22,9 @@ import ru.itis.khairullovruslan.dto.user.UserRegistrationDTO;
 import ru.itis.khairullovruslan.service.AuthService;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
@@ -32,6 +35,23 @@ public class AuthRestController implements AuthApi {
     private final AuthenticationManager authenticationManager;
     private final AuthService authService;
 
+    @Override
+    public ResponseEntity<?> checkRoles() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        Map<String, Object> response = new HashMap<>();
+
+        if (authentication != null && authentication.isAuthenticated() &&
+                !authentication.getPrincipal().equals("anonymousUser")) {
+            List<String> roles = authentication.getAuthorities().stream()
+                    .map(GrantedAuthority::getAuthority)
+                    .collect(Collectors.toList());
+            response.put("roles", roles);
+            return ResponseEntity.ok(response);
+        }
+
+        response.put("roles", List.of());
+        return ResponseEntity.ok(response);
+    }
 
     @Override
     public ResponseEntity<?> checkAuth() {
@@ -84,14 +104,18 @@ public class AuthRestController implements AuthApi {
 
     @Override
     public ResponseEntity<?> signUp(UserRegistrationDTO registrationDTO) {
-        log.info("Получен запрос на регистрацию пользователя с логином: {}", registrationDTO.login());
-
-
-        authService.register(registrationDTO);
-        Map<String, String> response = new HashMap<>();
-        response.put("url", "/auth/login");
-        return ResponseEntity.ok(response);
-
+        try {
+            authService.register(registrationDTO);
+            return ResponseEntity.ok().build();
+        } catch (IllegalArgumentException e) {
+            Map<String, String> errorResponse = new HashMap<>();
+            errorResponse.put("error", e.getMessage());
+            return ResponseEntity.badRequest().body(errorResponse);
+        } catch (Exception e) {
+            Map<String, String> errorResponse = new HashMap<>();
+            errorResponse.put("error", "Произошла ошибка при регистрации");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
+        }
     }
 }
 
