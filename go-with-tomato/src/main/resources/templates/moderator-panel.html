@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель модератора</title>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+
+    <!-- CSRF токен для безопасности -->
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+
+    <!-- Стили -->
+    <link rel="stylesheet" th:href="@{/moderator-panel.css}" />
+</head>
+<body>
+<div th:replace="~{base/navbar :: navbar}"></div>
+
+<div id="panel">
+    <div id="clients">
+        <h3>Активные клиенты</h3>
+        <ul id="clients-list"></ul>
+    </div>
+    <div id="chat">
+        <h2 id="chat-title">Выберите чат</h2>
+        <div id="messages"></div>
+        <div id="input-area">
+            <input type="text" id="message" placeholder="Введите сообщение..." maxlength="200"/>
+            <button onclick="sendMessage()">Отправить</button>
+        </div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    let stompClient = null;
+    let selectedClientId = null;
+    let selectedClientUsername = null;
+    const moderatorId = /*[[${moderatorId}]]*/ 0;
+    const username = /*[[${username}]]*/ '';
+    const role = 'moderator';
+    let messageHistory = new Set();
+
+    function connect() {
+        const socket = new SockJS('/ws-support');
+        stompClient = Stomp.over(socket);
+        stompClient.connect({}, function () {
+            // Список клиентов
+            stompClient.send('/app/support/clients', {}, '');
+            stompClient.subscribe('/topic/support/clients', function (msg) {
+                const clients = JSON.parse(msg.body);
+                showClients(clients);
+            });
+        });
+        document.getElementById('message').addEventListener('keydown', function(event) {
+            if (event.keyCode === 13) {
+                sendMessage();
+            }
+        });
+    }
+
+    function showClients(clients) {
+        const clientsList = document.getElementById('clients-list');
+        clientsList.innerHTML = '';
+        clients.forEach(function(client) {
+            const li = document.createElement('li');
+            li.textContent = client.username || ('Клиент ' + client.id);
+            li.onclick = function() { selectClient(client.id, client.username); };
+            clientsList.appendChild(li);
+        });
+    }
+
+    function selectClient(clientId, clientUsername) {
+        if (selectedClientId) {
+            stompClient.unsubscribe('chat' + selectedClientId);
+            stompClient.unsubscribe('history' + selectedClientId);
+        }
+        selectedClientId = clientId;
+        selectedClientUsername = clientUsername;
+        document.getElementById('chat-title').textContent = 'Чат с ' + (clientUsername || ('клиентом ' + clientId));
+        document.getElementById('messages').innerHTML = '';
+        messageHistory.clear();
+        
+        // Сначала получаем историю
+        stompClient.send('/app/support/history/' + clientId, {}, '');
+        stompClient.subscribe('/topic/support/history/' + clientId, function(msg) {
+            const history = JSON.parse(msg.body);
+            history.forEach(message => {
+                const messageKey = getMessageKey(message);
+                if (!messageHistory.has(messageKey)) {
+                    messageHistory.add(messageKey);
+                    showMessage(message);
+                }
+            });
+            // После получения истории подписываемся на новые сообщения
+            subscribeToNewMessages(clientId);
+        }, { id: 'history' + clientId });
+    }
+
+    function subscribeToNewMessages(clientId) {
+        stompClient.subscribe('/topic/support/' + clientId, function(msg) {
+            const message = JSON.parse(msg.body);
+            const messageKey = getMessageKey(message);
+            if (!messageHistory.has(messageKey)) {
+                messageHistory.add(messageKey);
+                showMessage(message);
+            }
+        }, { id: 'chat' + clientId });
+    }
+
+    function getMessageKey(message) {
+        return `${message.time}_${message.senderId}_${message.content}`;
+    }
+
+    function sendMessage() {
+        const content = document.getElementById('message').value.trim();
+        if (content && stompClient && selectedClientId) {
+            stompClient.send('/app/support/' + selectedClientId, {}, JSON.stringify({
+                senderId: moderatorId,
+                senderUsername: username,
+                role: role,
+                content: content,
+                clientId: selectedClientId
+            }));
+            document.getElementById('message').value = '';
+        }
+    }
+
+    function showMessage(msg) {
+        const messages = document.getElementById('messages');
+        const div = document.createElement('div');
+        div.className = 'msg';
+        div.innerHTML = `<span class="${msg.role}">${msg.role === 'moderator' ? 'Модератор' : msg.senderUsername} [${msg.role === 'moderator' ? 'Модератор' : 'Клиент'}]</span> <span style="color:#888;">${msg.time}</span>: ${msg.content}`;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    connect();
+</script>
+
+<div th:replace="~{base/footer :: footer}"></div>
+
+</body>
+</html>
