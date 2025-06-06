@@ -108,3 +108,67 @@ button:hover {
     background-color: #5a6268; /* Цвет при наведении для кнопки "Зарегистрироваться" */
 }
 
+.oauth-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.oauth-divider {
+    position: relative;
+    text-align: center;
+    margin: 20px 0;
+    color: #666;
+}
+
+.oauth-divider::before,
+.oauth-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background-color: #ddd;
+}
+
+.oauth-divider::before {
+    left: 0;
+}
+
+.oauth-divider::after {
+    right: 0;
+}
+
+.oauth-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.oauth-button:hover {
+    background-color: #f8f8f8;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.google-button {
+    background-color: #fff;
+    color: #333;
+}
+
+.google-button i {
+    margin-right: 10px;
+    color: #4285f4;
+}
+
+.google-button:hover {
+    background-color: #f8f8f8;
+}
+

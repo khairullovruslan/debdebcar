@@ -9,47 +9,26 @@ services:
       - "9001:9001"
     volumes:
       - ./storage:/data
-    environment:
-      MINIO_ROOT_USER: admin
-      MINIO_ROOT_PASSWORD: password
+    env_file:
+      - .env.db
     command: server --console-address ":9001" /data
 
-  postgres:
+  debdebcar_db:
     image: postgres:16-alpine
     ports:
       - "5433:5432"
-    environment:
-      - POSTGRES_DB=debdebcar_db
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
+    env_file:
+      - .env.db
     volumes:
       - postgres-data:/var/lib/postgresql/data
     networks:
-      - social-network
+      - debdebcar-db-network
     restart: unless-stopped
-
-  test-postgres:
-    image: postgres:16-alpine
-    ports:
-      - "5435:5432"
-    environment:
-      - POSTGRES_DB=debdebcar_db
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-    volumes:
-      - postgres-data1:/var/lib/postgresql/data
-    networks:
-      - social-network
-    restart: unless-stopped
-
 
 
 volumes:
-  postgres-data1:
   postgres-data:
 
-
-
 networks:
-  social-network:
+  debdebcar-db-network:
     driver: bridge 

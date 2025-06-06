@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>Вход</title>
   <link rel="stylesheet" type="text/css" th:href="@{/security/login.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 
 <body>
@@ -31,6 +32,14 @@
     <div class="button-container">
       <button onclick="sendUserLoginData()">Войти</button>
       <a th:href="@{/auth/sign-up}" class="register-button">Зарегистрироваться</a>
+    </div>
+
+    <div class="oauth-container">
+      <p class="oauth-divider">или</p>
+      <a href="/oauth/google" class="oauth-button google-button">
+        <i class="fab fa-google"></i>
+        Войти через Google
+      </a>
     </div>
   </div>
 </div>
