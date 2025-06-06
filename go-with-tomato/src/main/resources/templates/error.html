@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ошибка 400 — bad request</title>
+    <title th:text="${title}">Ошибка</title>
     <link rel="stylesheet" type="text/css" th:href="@{/security/error.css}">
     <link rel="icon" th:href="@{/security/img/favicon.png}" type="image/png">
 </head>
@@ -13,16 +13,15 @@
 <div th:replace="~{base/navbar :: navbar}"></div>
 
 <header th:style="'background-image: url(' + @{/security/img/header-error.png} + ');'">
-    <h2>Код ошибки: 400 — Bad Request</h2>
+    <h2 th:text="${header}">Заголовок ошибки</h2>
 </header>
 
-<div class="container">
+<main class="container">
     <div class="error-content">
-        <p>Возможно вы ввели некорректные данные.</p>
-        <p>Попробуйте повторить запрос позже или вернитесь на главную страницу.</p>
+        <p th:text="${message}">Сообщение об ошибке</p>
         <a href="/" class="btn">На главную</a>
     </div>
-</div>
+</main>
 
 <!-- Включение футера -->
 <div th:replace="~{base/footer :: footer}"></div>
