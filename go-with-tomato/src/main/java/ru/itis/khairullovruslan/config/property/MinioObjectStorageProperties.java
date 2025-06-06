@@ -9,6 +9,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "minio-object-storage")
 public class MinioObjectStorageProperties {
     private String endpoint;
+    private String publicUrl;
     private String accessKey;
     private String accessSecret;
     private String bucket;
