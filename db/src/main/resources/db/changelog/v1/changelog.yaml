@@ -61,4 +61,7 @@ databaseChangeLog:
   - include:
       file: DDL/20250306-create-message.sql
       relativeToChangelogFile: true
+  - include:
+      file: DML/20250606-give-role-for-admin.sql
+      relativeToChangelogFile: true
 
