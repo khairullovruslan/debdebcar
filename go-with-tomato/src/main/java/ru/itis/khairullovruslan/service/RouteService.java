@@ -2,6 +2,8 @@ package ru.itis.khairullovruslan.service;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -26,6 +28,8 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class RouteService {
+    private static final Logger log = LoggerFactory.getLogger(RouteService.class);
+
     private final RouteRepository routeRepository;
     private final RouteMapper routeMapper;
     private final UserRepository userRepository;
@@ -36,59 +40,111 @@ public class RouteService {
 
     @Transactional
     public List<RouteDTO> getByUserId(Long userId, int page) {
-        Pageable pageable = PageRequest.of(page - 1, DEFAULT_PAGE_SIZE);
-        Page<RouteEntity> routePage = routeRepository.findByUser_Id(userId, pageable);
-        return routePage.map(routeMapper::toResponse).getContent();
+        log.info("Получение маршрутов пользователя с ID: {}, страница: {}", userId, page);
+        try {
+            Pageable pageable = PageRequest.of(page - 1, DEFAULT_PAGE_SIZE);
+            Page<RouteEntity> routePage = routeRepository.findByUser_Id(userId, pageable);
+            List<RouteDTO> routes = routePage.map(routeMapper::toResponse).getContent();
+            log.info("Найдено {} маршрутов для пользователя с ID: {}", routes.size(), userId);
+            return routes;
+        } catch (Exception e) {
+            log.error("Ошибка при получении маршрутов пользователя с ID: {}", userId, e);
+            throw e;
+        }
     }
 
     @Transactional
     public int getAllPages(Long userId) {
-        long totalRoutes = routeRepository.count();
-        return (int) Math.ceil((double) totalRoutes / DEFAULT_PAGE_SIZE);
+        log.info("Подсчет общего количества страниц маршрутов для пользователя с ID: {}", userId);
+        try {
+            long totalRoutes = routeRepository.count();
+            int pages = (int) Math.ceil((double) totalRoutes / DEFAULT_PAGE_SIZE);
+            log.info("Всего страниц маршрутов: {} для пользователя с ID: {}", pages, userId);
+            return pages;
+        } catch (Exception e) {
+            log.error("Ошибка при подсчете страниц маршрутов для пользователя с ID: {}", userId, e);
+            throw e;
+        }
     }
 
     @Transactional
     public void save(Long currentUserId, RouteDTO routeDTO) {
-        PointEntity startPoint = findOrCreatePoint(pointMapper.toEntity(routeDTO.getStart()));
-        PointEntity endPoint = findOrCreatePoint(pointMapper.toEntity(routeDTO.getFinish()));
+        log.info("Сохранение нового маршрута для пользователя с ID: {}", currentUserId);
+        try {
+            log.debug("Обработка начальной и конечной точек маршрута");
+            PointEntity startPoint = findOrCreatePoint(pointMapper.toEntity(routeDTO.getStart()));
+            PointEntity endPoint = findOrCreatePoint(pointMapper.toEntity(routeDTO.getFinish()));
 
-        UserEntity user = userRepository.findById(currentUserId)
-                .orElseThrow(() -> new UserNotFoundException("user with id - %s not found".formatted(currentUserId)));
+            UserEntity user = userRepository.findById(currentUserId)
+                    .orElseThrow(() -> new UserNotFoundException("user with id - %s not found".formatted(currentUserId)));
 
-        RouteEntity routeEntity = new RouteEntity();
-        routeEntity.setUser(user);
-        routeEntity.setStartPoint(startPoint);
-        routeEntity.setFinishPoint(endPoint);
-        routeEntity.setDistance(BigDecimal.valueOf(routeDTO.getDistance()));
+            RouteEntity routeEntity = new RouteEntity();
+            routeEntity.setUser(user);
+            routeEntity.setStartPoint(startPoint);
+            routeEntity.setFinishPoint(endPoint);
+            routeEntity.setDistance(BigDecimal.valueOf(routeDTO.getDistance()));
 
-        RouteEntity savedRoute = routeRepository.save(routeEntity);
+            log.debug("Сохранение основной информации маршрута");
+            RouteEntity savedRoute = routeRepository.save(routeEntity);
 
-        savedRoute.clearIntermediatePoints();
-        routeRepository.save(savedRoute);
-
-        if (routeDTO.getOthers() != null && !routeDTO.getOthers().isEmpty()) {
-            for (int i = 0; i < routeDTO.getOthers().size(); i++) {
-                PointDTO dto = routeDTO.getOthers().get(i);
-                PointEntity point = findOrCreatePoint(pointMapper.toEntity(dto));
-
-                RouteIntermediatePointsEntity entity = new RouteIntermediatePointsEntity();
-                entity.setSequence(i + 1);
-                entity.setPoint(point);
-                entity.setRoute(savedRoute);
-
-                savedRoute.addIntermediatePoint(entity);
-            }
-
+            savedRoute.clearIntermediatePoints();
             routeRepository.save(savedRoute);
+
+            if (routeDTO.getOthers() != null && !routeDTO.getOthers().isEmpty()) {
+                log.debug("Обработка промежуточных точек маршрута. Количество точек: {}", routeDTO.getOthers().size());
+                for (int i = 0; i < routeDTO.getOthers().size(); i++) {
+                    PointDTO dto = routeDTO.getOthers().get(i);
+                    PointEntity point = findOrCreatePoint(pointMapper.toEntity(dto));
+
+                    RouteIntermediatePointsEntity entity = new RouteIntermediatePointsEntity();
+                    entity.setSequence(i + 1);
+                    entity.setPoint(point);
+                    entity.setRoute(savedRoute);
+
+                    savedRoute.addIntermediatePoint(entity);
+                }
+
+                routeRepository.save(savedRoute);
+            }
+            log.info("Маршрут успешно сохранен с ID: {}", savedRoute.getId());
+        } catch (Exception e) {
+            log.error("Ошибка при сохранении маршрута для пользователя с ID: {}", currentUserId, e);
+            throw e;
         }
     }
 
     private PointEntity findOrCreatePoint(PointEntity dtoPoint) {
-        Optional<PointEntity> existingPoint = pointRepository.findByLatAndLng(dtoPoint.getLat(), dtoPoint.getLng());
-        return existingPoint.orElseGet(() -> pointRepository.save(dtoPoint));
+        log.debug("Поиск или создание точки с координатами: lat={}, lng={}", dtoPoint.getLat(), dtoPoint.getLng());
+        try {
+            Optional<PointEntity> existingPoint = pointRepository.findByLatAndLng(dtoPoint.getLat(), dtoPoint.getLng());
+            if (existingPoint.isPresent()) {
+                log.debug("Найдена существующая точка с ID: {}", existingPoint.get().getId());
+                return existingPoint.get();
+            } else {
+                PointEntity savedPoint = pointRepository.save(dtoPoint);
+                log.debug("Создана новая точка с ID: {}", savedPoint.getId());
+                return savedPoint;
+            }
+        } catch (Exception e) {
+            log.error("Ошибка при поиске/создании точки с координатами: lat={}, lng={}", 
+                    dtoPoint.getLat(), dtoPoint.getLng(), e);
+            throw e;
+        }
     }
 
     public Optional<RouteEntity> getById(Long routeId) {
-        return routeRepository.findById(routeId);
+        log.info("Получение маршрута по ID: {}", routeId);
+        try {
+            Optional<RouteEntity> route = routeRepository.findById(routeId);
+            if (route.isPresent()) {
+                log.info("Маршрут с ID: {} найден", routeId);
+            } else {
+                log.warn("Маршрут с ID: {} не найден", routeId);
+            }
+            return route;
+        } catch (Exception e) {
+            log.error("Ошибка при получении маршрута с ID: {}", routeId, e);
+            throw e;
+        }
     }
 }

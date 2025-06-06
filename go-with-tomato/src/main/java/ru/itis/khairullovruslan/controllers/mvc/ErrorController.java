@@ -9,7 +9,7 @@ public class ErrorController implements org.springframework.boot.web.servlet.err
 
     @RequestMapping("/error")
     public String handleError(HttpServletRequest request) {
-        Object status = request.getAttribute("javax.servlet.error.status_code");
+        Object status = request.getAttribute("jakarta.servlet.error.status_code");
 
         if (status != null) {
             int statusCode = Integer.parseInt(status.toString());
@@ -18,6 +18,9 @@ public class ErrorController implements org.springframework.boot.web.servlet.err
                 return "error404";
             } else if (statusCode == 500) {
                 return "error500";
+            }
+            else if (statusCode == 403) {
+                return "error403";
             }
         }
 
