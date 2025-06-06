@@ -34,7 +34,7 @@ public class RoutesController {
 
     @GetMapping("/{userId}/create")
     public String createRoute(
-            @PathVariable("userId") Long userId, Model model) {
+            @PathVariable("userId") Long userId) {
         return "create-route";
     }
 }

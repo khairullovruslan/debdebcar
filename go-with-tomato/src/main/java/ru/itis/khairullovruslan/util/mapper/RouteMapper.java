@@ -17,7 +17,6 @@ public interface RouteMapper {
     @Mapping(target = "others", source = "intermediatePoints",  qualifiedByName = "toResponseIntermediatePoints")
     RouteDTO toResponse(RouteEntity route);
 
-//    RouteEntity toEntity(RouteDTO routeDTO);
 
 }
 

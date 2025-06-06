@@ -51,7 +51,7 @@ public interface AuthApi {
     })
     @PostMapping("/login")
     ResponseEntity<?> signIn(@Parameter(description = "Данные для входа") @RequestBody UserLoginDTO userLoginDTO,
-                           HttpServletRequest request);
+                             HttpServletRequest request);
 
     @Operation(summary = "Регистрация нового пользователя",
             description = "Создание новой учетной записи пользователя")
@@ -63,6 +63,6 @@ public interface AuthApi {
     })
     @PostMapping("/sign-up")
     ResponseEntity<?> signUp(@Parameter(description = "Данные для регистрации")
-                           @Valid @RequestBody UserRegistrationDTO registrationDTO);
+                             @Valid @RequestBody UserRegistrationDTO registrationDTO);
 }
 

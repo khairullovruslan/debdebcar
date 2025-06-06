@@ -2,7 +2,6 @@ package ru.itis.khairullovruslan.controllers.rest.api;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -53,7 +52,7 @@ public interface UserApi {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void editPhoto(
             @Parameter(hidden = true) @AuthenticationPrincipal UserDetailsImpl userDetails,
-            @Parameter(description = "Файл изображения", 
-                      schema = @Schema(type = "string", format = "binary"))
+            @Parameter(description = "Файл изображения",
+                    schema = @Schema(type = "string", format = "binary"))
             @RequestParam("image") MultipartFile multipartFile);
 }

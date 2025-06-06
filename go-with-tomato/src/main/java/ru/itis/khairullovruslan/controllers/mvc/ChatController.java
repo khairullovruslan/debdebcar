@@ -11,18 +11,16 @@ import ru.itis.khairullovruslan.util.SecurityUtils;
 @Controller
 @RequiredArgsConstructor
 public class ChatController {
-    private final SecurityUtils securityUtils;
-
     @GetMapping("/client-chat")
     public String clientChat(@AuthenticationPrincipal UserDetailsImpl userDetails, Model model) {
-        model.addAttribute("clientId", securityUtils.getCurrentUserId(userDetails));
+        model.addAttribute("clientId", SecurityUtils.getCurrentUserId(userDetails));
         model.addAttribute("username", userDetails.getUsername());
         return "client-chat";
     }
 
     @GetMapping("/moderator-panel")
     public String moderatorPanel(@AuthenticationPrincipal UserDetailsImpl userDetails, Model model) {
-        model.addAttribute("moderatorId", securityUtils.getCurrentUserId(userDetails));
+        model.addAttribute("moderatorId", SecurityUtils.getCurrentUserId(userDetails));
         model.addAttribute("username", userDetails.getUsername());
         return "moderator-panel";
     }

@@ -1,8 +1,9 @@
-package ru.itis.khairullovruslan.config.property;
+package ru.itis.khairullovruslan.config.minio;
 
 import io.minio.MinioClient;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import ru.itis.khairullovruslan.config.property.MinioObjectStorageProperties;
 
 @Configuration
 public class MinioClientConfig {
