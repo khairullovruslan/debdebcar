@@ -12,6 +12,8 @@ services:
     env_file:
       - .env.db
     command: server --console-address ":9001" /data
+    networks:
+      - debdebcar-db-network
 
   debdebcar_db:
     image: postgres:16-alpine
@@ -20,14 +22,30 @@ services:
     env_file:
       - .env.db
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - debdebcar_db_data:/var/lib/postgresql/data
     networks:
       - debdebcar-db-network
     restart: unless-stopped
 
+  app:
+    container_name: backend
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    env_file:
+      - .env.dev
+    depends_on:
+      - debdebcar_db
+    ports:
+      - "8080:8080"
+    expose:
+      - "8080"
+    networks:
+      - debdebcar-db-network
+
 
 volumes:
-  postgres-data:
+  debdebcar_db_data:
 
 networks:
   debdebcar-db-network:
